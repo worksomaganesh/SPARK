@@ -1,7 +1,7 @@
 # SPARK v2.0 — Core Specification
 
 **Specification version:** 2.0.0  
-**Status:** Draft for staged implementation  
+**Status:** Draft — implementation complete; final validation and release approval pending  
 **Full name:** Specialized Prompt Architecture for Reliable Knowledge
 
 ## 1. Abstract
