@@ -2,7 +2,8 @@
 
 **Audit date:** 2026-12-12  
 **Audited branch:** `main`  
-**Audited commit before this report:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
+**Initial full-tree audit snapshot:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
+**Final follow-up verification snapshot:** `25f4ab0079204d2711a3d349dc8435b205dae206`  
 **Audit outcome:** Static documentation and structured-artifact checks passed. **The repository is not yet approved for stable v2.0.0 publication.**
 
 ## 1. Repository inventory
@@ -62,7 +63,7 @@ The following primary documentation was reviewed on 2026-12-12. Provider and thi
 
 | Item | Current state | Required before stable release |
 |---|---|---|
-| Extra branch | `release/v2.0.0` still exists. GitHub comparison reports it is 106 commits behind `main`, 0 commits ahead; no unique commits are ahead of `main`. | Delete the stale branch to meet the repository's previously requested single-`main`-branch policy. The current GitHub connection exposes no branch-delete action, so it has not been deleted here. |
+| Extra branch | `release/v2.0.0` still exists. Final GitHub comparison reports it is 114 commits behind `main`, 0 commits ahead; no unique commits are ahead of `main`. | Delete the stale branch to meet the repository's previously requested single-`main`-branch policy. The current GitHub connection exposes no branch-delete action, so it has not been deleted here. |
 | Core specification status | `specification/v2/CORE-SPECIFICATION.md` is marked Draft for staged implementation. | Complete the final normative/editorial review and approve its release status. |
 | Live integration evidence | Promptfoo and provider examples were not executed against a real provider. | Configure a reviewed model ID and credentials outside the repository; run the smoke evaluation and record tool/model versions and results. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
