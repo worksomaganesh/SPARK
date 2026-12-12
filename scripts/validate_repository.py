@@ -32,6 +32,9 @@ def check_markdown() -> None:
             continue
         COUNTS["markdown"] += 1
         body = strip_fenced_code(source.read_text(encoding="utf-8"))
+        # Archived V1 snapshots retain their original root-relative links by design.
+        if source.is_relative_to(ROOT / "docs" / "legacy"):
+            continue
         pattern = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
         for match in pattern.finditer(body):
             target = match.group(1).strip("<>")
