@@ -63,13 +63,13 @@ The following primary documentation was reviewed on 2026-12-12. Provider and thi
 
 | Item | Current state | Required before stable release |
 |---|---|---|
-| Extra branch | `release/v2.0.0` still exists. Final GitHub comparison reports it is 114 commits behind `main`, 0 commits ahead; no unique commits are ahead of `main`. | Delete the stale branch to meet the repository's previously requested single-`main`-branch policy. The current GitHub connection exposes no branch-delete action, so it has not been deleted here. |
+| Extra branch | Final branch inventory now returns only `main`; the stale `release/v2.0.0` branch is no longer present. | PASS — single-branch policy satisfied at final verification. |
 | Core specification status | `specification/v2/CORE-SPECIFICATION.md` is marked Draft for staged implementation. | Complete the final normative/editorial review and approve its release status. |
 | Live integration evidence | Promptfoo and provider examples were not executed against a real provider. | Configure a reviewed model ID and credentials outside the repository; run the smoke evaluation and record tool/model versions and results. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
 | CI | GitHub Actions workflow is illustrative and not enabled; no active test workflow exists. | Decide whether to enable a pinned, reviewed CI workflow and required checks before release. |
 | Branch protection | `main` currently has no branch protection / required status checks configured. | Consider enabling appropriate protection and review requirements before accepting post-release changes. |
-| GitHub release | No GitHub Release is currently published. | Create the immutable `v2.0.0` tag and matching GitHub Release only after release approval. |
+| GitHub release | No Git tag or GitHub Release is currently published. The available GitHub connection in this session supports read operations and file/branch updates but exposes no tag-creation or release-publication action. | Use the release checklist after approval to create the immutable `v2.0.0` tag and matching GitHub Release; independently verify both. |
 
 ## 6. Final assessment
 
