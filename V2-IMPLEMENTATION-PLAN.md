@@ -40,5 +40,5 @@ This plan tracks the staged v2.0 implementation. The requested working target is
 - [x] Batch 6 — threat modelling, prompt-injection guidance, output/tool security, privacy, incident response, governance, contribution standards, and v2 contribution-guide migration present on `main`.
 - [x] Batch 7 — V2 end-to-end examples, synthetic JSONL fixtures, benchmark protocol and dataset card, DSPy/GEPA and Promptfoo integration guides, sample Promptfoo config/tests, and optional GitHub Actions pattern present on `main`.
 - [x] Batch 8 — V2 README, documentation index, quick start, V1-to-V2 migration, installation, FAQ, roadmap, changelog, and archived V1 docs committed and link-checked.
-- [ ] Batch 9 — release-candidate validation.
+- [x] Batch 9 — 97 active Markdown files and 224 relative links checked; JSON, JSONL, JSON Schema, and YAML static checks passed; provider/benchmark execution and remaining publication gates documented in [release-candidate audit](docs/RELEASE-CANDIDATE-AUDIT.md).
 - [ ] Batch 10 — merge and release.
