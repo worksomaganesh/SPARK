@@ -27,6 +27,10 @@ Feedback should identify observable failure modes (for example, missing required
 
 GEPA availability depends on the installed DSPy/GEPA package combination and Python runtime. The current DSPy API documentation notes that the optional `gepa` package is not installed by default in all environments and currently declares a Python version constraint. Check the live [GEPA API overview](https://dspy.ai/api/optimizers/GEPA/overview/) and package metadata before selecting a runtime; do not assume that installing DSPy alone makes GEPA executable.
 
+## Reflection model
+
+The current DSPy GEPA API requires a reflection language model (or a custom instruction proposer) in addition to the task program's configured LM. Record both model identifiers and their configuration; do not assume one model setting configures both roles.
+
 ## Guardrails
 - Keep final test data out of iterative optimization.
 - Inspect candidate diffs; do not blindly deploy generated instructions.
