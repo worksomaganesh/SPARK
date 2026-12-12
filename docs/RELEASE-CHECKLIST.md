@@ -54,7 +54,7 @@ git push origin v2.0.0
 gh release create v2.0.0 --title "SPARK v2.0.0" --notes-file RELEASE-NOTES.md
 ```
 
-Create `RELEASE-NOTES.md` from the approved changelog entry and include scope, compatibility notes, known limitations, and links to the Core Specification and migration guide. Do not claim unrun tests or benchmarks.
+Copy the root `RELEASE-NOTES-TEMPLATE.md` to `RELEASE-NOTES.md` only after Gates A–C are complete. Replace every placeholder using approved evidence; include the exact target commit, compatibility scope, known limitations, and links to the Core Specification and migration guide. Do not claim unrun tests or benchmarks.
 
 ## Gate E — Independent verification
 
