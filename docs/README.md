@@ -16,6 +16,7 @@
 - [Methodologies](../methodologies/README.md)
 - [Templates](../templates/README.md)
 - [Provider adapters](../adapters/README.md)
+- [Claude Prompt Engineering Skill](../skills/Claude-Skill.md)
 - [Optimization](../optimization/README.md)
 - [Evaluation](../evaluation/README.md)
 - [Security and trust](../security/README.md)
