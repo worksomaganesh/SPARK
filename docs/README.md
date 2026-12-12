@@ -2,6 +2,7 @@
 
 ## Start here
 - [Release-candidate audit](RELEASE-CANDIDATE-AUDIT.md) — static validation results and outstanding publication gates.
+- [Release checklist](RELEASE-CHECKLIST.md) — owner approval, verification, tagging, publication, and post-release checks.
 - [Quick Start](Quickstart-v2.md)
 - [SPARK v2 Core Specification](../specification/v2/CORE-SPECIFICATION.md)
 - [Architecture](../specification/v2/ARCHITECTURE.md)
