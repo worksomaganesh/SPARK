@@ -26,7 +26,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 - [ ] Re-run repository-wide Markdown relative-link checks.
 - [ ] Re-parse all JSON, JSONL, and YAML artifacts.
-- [ ] If enabling CI, pin reviewed action versions to immutable commit SHAs and require the workflow to pass.
+- [x] A credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; verify the latest run passes before publication. Configure branch protection to require its check if repository policy permits.
 - [ ] Configure a real supported provider/model outside the repository and run the Promptfoo smoke suite.
 - [ ] Record provider, model ID, API version, Promptfoo version, run date, test case count, and outcomes.
 - [ ] If publishing benchmark claims, run the documented protocol on a versioned dataset and publish raw results and limitations.
