@@ -11,6 +11,10 @@ Optimization is a controlled search over prompt candidates against explicit obje
 6. Validate the selected candidate on held-out cases.
 7. Run regression checks and record the decision.
 
+## Optional implementation guide
+
+See the [DSPy and GEPA integration example](../integrations/DSPY-GEPA.md) for an illustrative workflow. Third-party APIs and optimizer behavior must be checked against pinned versions.
+
 ## Methods
 - Manual refinement and hypothesis-driven edits.
 - Template and parameter search.
