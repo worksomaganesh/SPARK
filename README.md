@@ -257,7 +257,7 @@ SPARK/
 │   └── legacy/             # Preserved v1 documentation
 ├── framework/             # Original v1 framework and JSON resources
 ├── prompts/               # Existing domain prompt libraries
-├── skills/                # Existing platform-specific skill material
+├── skills/                # V2 Claude prompt-engineering skill
 ├── examples/              # Preserved v1 platform field guides
 └── images/                # Documentation visual assets
 ```
