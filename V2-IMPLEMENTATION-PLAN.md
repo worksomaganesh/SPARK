@@ -37,7 +37,7 @@ This plan tracks the staged v2.0 implementation. The requested working target is
 - [x] Batch 3 — methodology selection guide and task templates present on `main`.
 - [x] Batch 4 — provider adapter contract, capability registry, and provider-specific guidance present on `main`.
 - [x] Batch 5 — optimization workflows, DSPy/GEPA guidance, evaluation methodology, metrics, dataset discipline, regression testing, Promptfoo integration, and report template present on `main`.
-- [ ] Batch 6 — reliability, security, lifecycle, and governance.
+- [x] Batch 6 — threat modelling, prompt-injection guidance, output/tool security, privacy, incident response, governance, contribution standards, and v2 contribution-guide migration present on `main`.
 - [ ] Batch 7 — examples, benchmarks, and integrations.
 - [ ] Batch 8 — README, changelog, and migration integration.
 - [ ] Batch 9 — release-candidate validation.
