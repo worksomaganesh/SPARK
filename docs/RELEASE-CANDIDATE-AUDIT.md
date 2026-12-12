@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-12  
 **Audited branch:** `main`  
 **Initial full-tree audit snapshot:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
-**Final follow-up verification snapshot:** `25f4ab0079204d2711a3d349dc8435b205dae206`  
+**Final follow-up verification snapshot:** `34aa27f818af53487f7db1a8581bb1140484d06f`  
 **Audit outcome:** Static documentation and structured-artifact checks passed. **The repository is not yet approved for stable v2.0.0 publication.**
 
 ## 1. Repository inventory
@@ -38,13 +38,16 @@ The JSON Schema check applies to the existing V1 JSON prompt record under `frame
 
 ## 3. Integration and benchmark execution status
 
-The repository includes a Promptfoo configuration, sample prompt, four synthetic test cases, an optional DSPy/GEPA integration example, and an illustrative GitHub Actions workflow.
+The repository includes a Promptfoo configuration, sample prompt, four synthetic test cases, an optional DSPy/GEPA integration example, and an enabled credential-free GitHub Actions static-validation workflow at `.github/workflows/repository-validation.yml`.
 
-These assets were syntax-checked and inspected, but **no live model/provider evaluation was executed** during this audit:
-- the Promptfoo provider identifier is intentionally a placeholder;
-- no provider credentials were added to the repository;
-- the GitHub Actions workflow is an example under `integrations/`, not an enabled workflow under `.github/workflows/`;
-- no repository `tests/` directory or active CI test workflow is present.
+The first successful workflow run (`48938966398`) validated commit `34aa27f818af53487f7db1a8581bb1140484d06f` on 2026-12-12:
+- 105 Markdown files discovered; 276 active local Markdown links/anchors checked (preserved `docs/legacy/` snapshots are excluded from link checks because their original root-relative links are intentionally retained);
+- 2 JSON files parsed;
+- 12 JSONL records parsed;
+- 4 YAML/YML files parsed;
+- all configured static checks passed.
+
+No live model/provider evaluation was executed: the Promptfoo provider identifier remains a placeholder and no provider credentials were added. CI validates repository artifacts only; it is not provider compatibility testing or a model-quality benchmark.
 
 The benchmark datasets are synthetic fixtures. No measured benchmark results or provider rankings are published. This is intentional; no results have been fabricated.
 
@@ -67,15 +70,16 @@ The following primary documentation was reviewed on 2026-12-12. Provider and thi
 | Core specification status | `specification/v2/CORE-SPECIFICATION.md` is marked Draft for staged implementation. | Complete the final normative/editorial review and approve its release status. |
 | Live integration evidence | Promptfoo and provider examples were not executed against a real provider. | Configure a reviewed model ID and credentials outside the repository; run the smoke evaluation and record tool/model versions and results. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
-| CI | GitHub Actions workflow is illustrative and not enabled; no active test workflow exists. | Decide whether to enable a pinned, reviewed CI workflow and required checks before release. |
+| CI | Credential-free static validation workflow is enabled; first run passed on commit `34aa27f818af53487f7db1a8581bb1140484d06f`. Branch protection is still disabled. | Keep the workflow active and consider requiring its check through branch protection before release. |
 | Branch protection | `main` currently has no branch protection / required status checks configured. | Consider enabling appropriate protection and review requirements before accepting post-release changes. |
 | GitHub release | No Git tag or GitHub Release is currently published. The available GitHub connection in this session supports read operations and file/branch updates but exposes no tag-creation or release-publication action. | Use the release checklist after approval to create the immutable `v2.0.0` tag and matching GitHub Release; independently verify both. |
 
 ## 6. Final assessment
 
-**Documentation integrity:** PASS for the static checks listed above.  
-**Integration execution:** NOT RUN.  
+**Documentation integrity:** PASS; the new repeatable CI validator passed on the follow-up commit.  
+**Static CI:** PASS (`48938966398`).  
+**Live provider integration execution:** NOT RUN.  
 **Benchmark evidence:** NOT RUN.  
-**Stable release readiness:** **BLOCKED** pending the actions in Section 5.
+**Stable release readiness:** **BLOCKED** pending owner approval, remaining release gates, and tag/release publication.
 
 Do not describe this audit as certification, production security assurance, provider compatibility testing, or proof of model quality. It establishes the repository's static documentation and artifact state at the audited commit only.
