@@ -39,6 +39,6 @@ This plan tracks the staged v2.0 implementation. The requested working target is
 - [x] Batch 5 — optimization workflows, DSPy/GEPA guidance, evaluation methodology, metrics, dataset discipline, regression testing, Promptfoo integration, and report template present on `main`.
 - [x] Batch 6 — threat modelling, prompt-injection guidance, output/tool security, privacy, incident response, governance, contribution standards, and v2 contribution-guide migration present on `main`.
 - [x] Batch 7 — V2 end-to-end examples, synthetic JSONL fixtures, benchmark protocol and dataset card, DSPy/GEPA and Promptfoo integration guides, sample Promptfoo config/tests, and optional GitHub Actions pattern present on `main`.
-- [ ] Batch 8 — README, changelog, and migration integration.
+- [x] Batch 8 — V2 README, documentation index, quick start, V1-to-V2 migration, installation, FAQ, roadmap, changelog, and archived V1 docs committed and link-checked.
 - [ ] Batch 9 — release-candidate validation.
 - [ ] Batch 10 — merge and release.
