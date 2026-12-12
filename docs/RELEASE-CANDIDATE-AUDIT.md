@@ -18,13 +18,13 @@ The audited `main` tree contained:
 | JSONL datasets | 2 |
 | YAML/YML files | 3 |
 
-The five original V1 documentation snapshots are preserved under `docs/legacy/`. The V1 Claude skill is also archived there; `skills/Claude-Skill.md` now contains the V2 prompt-engineering workflow.
+The five original V1 documentation snapshots and the original V1 Claude skill are preserved under `docs/legacy/`; `skills/Claude-Skill.md` now contains the V2 prompt-engineering workflow.
 
 ## 2. Static validation results
 
 | Check | Result | Notes |
 |---|---|---|
-| Active Markdown relative links | PASS | 97 non-snapshot Markdown files scanned; 224 relative link references checked; 0 broken paths. A follow-up scan of recently modified files also found 0 broken links. |
+| Active Markdown relative links | PASS | 96 non-snapshot Markdown files scanned; 224 relative link references checked; 0 broken paths. A follow-up scan of recently modified files also found 0 broken links. |
 | JSON syntax | PASS | Both JSON files parsed successfully. |
 | JSON Schema | PASS | Draft 2020-12 meta-schema check passed; the existing V1 sample record validated against its V1 schema. |
 | JSONL syntax | PASS | 12 of 12 synthetic dataset records parsed successfully. |
