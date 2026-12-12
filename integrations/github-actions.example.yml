@@ -2,7 +2,7 @@
 # Replace the placeholder with a reviewed, pinned Promptfoo release before use.
 name: SPARK Prompt Evaluation Example
 
-on:
+"on":
   pull_request:
     paths:
       - 'examples/v2/**'
