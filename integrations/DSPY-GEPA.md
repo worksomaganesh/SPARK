@@ -47,11 +47,12 @@ def metric(gold, pred, trace=None, pred_name=None, pred_trace=None, program_trac
     )
     return dspy.Prediction(score=score, feedback=feedback)
 
-# Configure the task LM before invoking the program.
-# dspy.configure(lm=dspy.LM("provider/model-id"))
+# Configure the task LM and a reflection LM using model IDs available to your account.
+dspy.configure(lm=dspy.LM("provider/task-model-id"))
+reflection_lm = dspy.LM("provider/reflection-model-id")
 
 program = Classifier()
-optimizer = dspy.GEPA(metric=metric, auto="light")
+optimizer = dspy.GEPA(metric=metric, auto="light", reflection_lm=reflection_lm)
 optimized = optimizer.compile(program, trainset=trainset, valset=validation_set)
 
 # Evaluate optimized on a separate held-out test set.
