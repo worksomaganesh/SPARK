@@ -1,5 +1,7 @@
 # Prompt Injection — Design and Mitigation
 
+**Reference check:** 2026-12-12. The OWASP reference below is the 2026 LLM Top 10 entry; re-check for future revisions before relying on the taxonomy.
+
 ## 1. Security position
 
 Prompt injection occurs when input content changes model behavior in ways the application did not intend. The input may be direct user text or indirect content from retrieved documents, websites, emails, tool results, conversation history, memory, images, audio, or video.
