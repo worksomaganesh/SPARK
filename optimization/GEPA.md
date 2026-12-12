@@ -1,5 +1,7 @@
 # GEPA Integration Guide
 
+**Official API reference checked:** 2026-12-12. Re-check the linked DSPy GEPA reference and package/runtime compatibility before execution.
+
 GEPA (Genetic-Pareto) is a third-party reflective optimizer available through the DSPy ecosystem and related implementations. It evolves candidate instructions/program components using execution traces, metric scores, and textual feedback. It is an optional optimization strategy, not a SPARK requirement.
 
 ## When to consider it
