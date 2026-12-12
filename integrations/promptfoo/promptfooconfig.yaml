@@ -1,0 +1,9 @@
+# Copy this file and replace the provider model ID before running.
+# Keep credentials in environment variables; never commit API keys.
+description: SPARK v2 synthetic classification smoke evaluation
+prompts:
+  - file://prompt.md
+providers:
+  - id: openai:YOUR_SUPPORTED_MODEL_ID
+tests:
+  - file://tests.yaml
