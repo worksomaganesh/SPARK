@@ -23,6 +23,10 @@ It is not automatically suitable for tasks without reliable evaluators or suffic
 ## Metric design
 Feedback should identify observable failure modes (for example, missing required fields, unsupported claims, invalid tool arguments, or failed constraints). Avoid vague feedback such as “be better.” Separate objective dimensions where trade-offs matter.
 
+## Runtime and dependency note
+
+GEPA availability depends on the installed DSPy/GEPA package combination and Python runtime. The current DSPy API documentation notes that the optional `gepa` package is not installed by default in all environments and currently declares a Python version constraint. Check the live [GEPA API overview](https://dspy.ai/api/optimizers/GEPA/overview/) and package metadata before selecting a runtime; do not assume that installing DSPy alone makes GEPA executable.
+
 ## Guardrails
 - Keep final test data out of iterative optimization.
 - Inspect candidate diffs; do not blindly deploy generated instructions.
