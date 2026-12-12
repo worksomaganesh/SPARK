@@ -5,6 +5,8 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
+- Latest verified CI run: passed on `34aa27f818af53487f7db1a8581bb1140484d06f`.
+- Branch protection: not enabled at the last branch inventory check.
 - Extra branch cleanup: verified; only `main` is present at the latest branch inventory check.
 - Changelog: `[Unreleased]`
 - Core Specification: draft; final owner/editor approval is required.
@@ -24,9 +26,9 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 ## Gate B — Verification
 
-- [ ] Re-run repository-wide Markdown relative-link checks.
-- [ ] Re-parse all JSON, JSONL, and YAML artifacts.
-- [x] A credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; verify the latest run passes before publication. Configure branch protection to require its check if repository policy permits.
+- [x] Re-run repository-wide Markdown relative-link checks through the automated validator.
+- [x] Re-parse all JSON, JSONL, and YAML artifacts through the automated validator.
+- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; first successful run: [run 48938966398](https://github.com/worksomaganesh/SPARK/actions/runs/48938966398). Configure branch protection to require its check if repository policy permits.
 - [ ] Configure a real supported provider/model outside the repository and run the Promptfoo smoke suite.
 - [ ] Record provider, model ID, API version, Promptfoo version, run date, test case count, and outcomes.
 - [ ] If publishing benchmark claims, run the documented protocol on a versioned dataset and publish raw results and limitations.
