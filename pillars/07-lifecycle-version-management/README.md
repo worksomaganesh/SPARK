@@ -48,3 +48,8 @@ A prompt system is lifecycle-managed when artifacts and dependencies are identif
 
 ## Boundary
 Versioning records change; it cannot guarantee reproducibility when providers, models, datasets, or infrastructure change independently.
+
+
+## Governance integration
+
+Use the repository's [change-control process](../../governance/CHANGE-CONTROL.md) for normative, compatibility, security, and breaking changes. Contributor responsibilities are defined in [contribution standards](../../governance/CONTRIBUTION-STANDARDS.md).
