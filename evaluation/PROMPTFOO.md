@@ -26,3 +26,8 @@ Store credentials in secret managers or CI secrets. Do not publish artifacts con
 - Assertions: https://www.promptfoo.dev/docs/configuration/expected-outputs/
 - CI/CD: https://www.promptfoo.dev/docs/integrations/ci-cd/
 - Red-team: https://www.promptfoo.dev/docs/red-team/quickstart/
+
+
+## SPARK worked fixture
+
+For a sample classification configuration, prompt, and synthetic test cases, see the [integration example](../integrations/PROMPTFOO.md) and [`integrations/promptfoo/`](../integrations/promptfoo/promptfooconfig.yaml).
