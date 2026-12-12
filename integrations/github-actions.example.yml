@@ -1,4 +1,5 @@
 # Example only: copy into .github/workflows/ after reviewing cost and secret policy.
+# Replace the placeholder with a reviewed, pinned Promptfoo release before use.
 name: SPARK Prompt Evaluation Example
 
 on:
@@ -13,13 +14,15 @@ on:
 jobs:
   prompt-evaluation:
     runs-on: ubuntu-latest
+    env:
+      PROMPTFOO_VERSION: 'REPLACE_WITH_REVIEWED_VERSION'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install Promptfoo
-        run: npm install --global promptfoo@<PINNED_VERSION>
+      - name: Install pinned Promptfoo
+        run: npm install --global "promptfoo@${PROMPTFOO_VERSION}"
       - name: Run evaluation
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
