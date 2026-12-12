@@ -19,7 +19,7 @@ Evaluation makes prompt-system behavior observable under declared test condition
 - [Promptfoo integration](PROMPTFOO.md)
 - [Evaluation report template](REPORT-TEMPLATE.md)
 
-Promptfoo is an optional third-party evaluation and red-team tool. Other harnesses are valid. Keep evaluation definitions portable where practical.
+Promptfoo is an optional third-party evaluation and red-team tool. See the [Promptfoo integration example](../integrations/PROMPTFOO.md) and [sample configuration](../integrations/promptfoo/promptfooconfig.yaml). Other harnesses are valid. Keep evaluation definitions portable where practical.
 
 ## Principles
 1. Predefine metrics and thresholds.
