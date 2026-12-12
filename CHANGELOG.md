@@ -15,12 +15,12 @@ This section records the v2.0 work currently being integrated on `main`. It is *
 - DSPy/GEPA optimization guidance and experiment tracking.
 - Evaluation methodology, metrics, dataset split guidance, regression testing, Promptfoo guidance, and report template.
 - Security and governance guides covering threat modelling, prompt injection, tool security, privacy, incident response, and change control.
-- V2 practical examples, synthetic benchmark fixtures, benchmark protocol, and optional integrations.
+- V2 practical examples, synthetic benchmark fixtures, benchmark protocol, optional integrations, and Claude prompt-engineering skill.
 
 ### Changed
 - Root README repositioned around the V2 prompt-system lifecycle.
 - Installation, FAQ, roadmap, and contribution guidance aligned with V2.
-- V1 README, installation guide, FAQ, roadmap, and contribution guide preserved under `docs/legacy/`.
+- V1 README, installation guide, FAQ, roadmap, contribution guide, and Claude skill preserved under `docs/legacy/`.
 - Documentation navigation and V1-to-V2 migration guidance added.
 
 ### Release status
