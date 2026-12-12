@@ -22,7 +22,7 @@ This section records the v2.0 work currently being integrated on `main`. It is *
 - Installation, FAQ, roadmap, and contribution guidance aligned with V2.
 - V1 README, installation guide, FAQ, roadmap, contribution guide, and Claude skill preserved under `docs/legacy/`.
 - Documentation navigation and V1-to-V2 migration guidance added.
-- Release-candidate audit report added; static checks pass, while stable-release gates remain open.
+- Release-candidate audit and final publication checklist added; static checks pass, and stable-release approval/publication remain pending.
 
 ### Release status
 - V2.0 remains under staged implementation and validation.
