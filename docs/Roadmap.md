@@ -20,7 +20,7 @@ SPARK remains a prompt engineering framework and specification. General model tr
 | 5 | Optimization and evaluation workflows | Implemented |
 | 6 | Reliability, security, privacy, and governance | Implemented |
 | 7 | Worked examples, benchmark protocol, and integrations | Implemented |
-| 8 | README, changelog, quick start, migration, and navigation | In progress until docs review is complete |
+| 8 | README, changelog, quick start, migration, and navigation | Complete |
 | 9 | Final validation and release candidate | Pending |
 | 10 | Git tag and GitHub release | Pending |
 
