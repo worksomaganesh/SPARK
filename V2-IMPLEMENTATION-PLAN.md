@@ -35,7 +35,7 @@ This plan tracks the staged v2.0 implementation. The requested working target is
 - [x] Batch 1 — V2 foundation files present on `main`; final consistency review remains part of Batch 9.
 - [x] Batch 2 — eight pillar documents present on `main`.
 - [x] Batch 3 — methodology selection guide and task templates present on `main`.
-- [ ] Batch 4 — provider adaptation.
+- [x] Batch 4 — provider adapter contract, capability registry, and provider-specific guidance present on `main`.
 - [ ] Batch 5 — optimization and evaluation.
 - [ ] Batch 6 — reliability, security, lifecycle, and governance.
 - [ ] Batch 7 — examples, benchmarks, and integrations.
