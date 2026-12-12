@@ -277,6 +277,10 @@ The Core Specification describes **SPARK v2 Core-aligned** and **SPARK v2 Lifecy
 
 SPARK cannot eliminate model stochasticity, guarantee factual correctness, prevent prompt injection through wording alone, or make different providers behaviorally equivalent. Evaluation findings apply to the tested models, configurations, datasets, metrics, and time.
 
+## Repository validation
+
+Every push to `main` and pull request runs a credential-free static integrity workflow. It checks local Markdown links and anchors, JSON, JSONL, and YAML syntax. Run the same checks locally with `python -m pip install -r requirements-dev.txt` followed by `python scripts/validate_repository.py`. This workflow does not run live model evaluations, certify provider compatibility, or produce benchmark results.
+
 ## Contributing
 
 Contributions are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), [Contribution Standards](governance/CONTRIBUTION-STANDARDS.md), and [Change Control](governance/CHANGE-CONTROL.md).
