@@ -1,15 +1,37 @@
 # Changelog
 
-All notable changes to this project will be documented in this file.
+All notable changes to SPARK are documented here. The format is inspired by Keep a Changelog and the project follows Semantic Versioning for released specification versions.
 
-The format is inspired by Keep a Changelog and this project follows Semantic Versioning.
+## [Unreleased] — SPARK v2.0 development
+
+This section records the v2.0 work currently being integrated on `main`. It is **not** a published `2.0.0` release.
+
+### Added
+- V2 Core Specification, architecture, terminology, and staged implementation plan.
+- Eight pillar guides for structured prompt design, provider adaptation, optimization, evaluation, modular architecture, reliability/security, lifecycle/version management, and integrations.
+- Methodology guidance for CO-STAR, RISEN, few-shot prompting, and related patterns.
+- Reusable general task, structured extraction, classification, and tool-assisted workflow templates.
+- Provider adapter contract, capability registry, and OpenAI, Anthropic, Gemini, and open-weight model guidance.
+- DSPy/GEPA optimization guidance and experiment tracking.
+- Evaluation methodology, metrics, dataset split guidance, regression testing, Promptfoo guidance, and report template.
+- Security and governance guides covering threat modelling, prompt injection, tool security, privacy, incident response, and change control.
+- V2 practical examples, synthetic benchmark fixtures, benchmark protocol, and optional integrations.
+
+### Changed
+- Root README repositioned around the V2 prompt-system lifecycle.
+- Installation, FAQ, roadmap, and contribution guidance aligned with V2.
+- V1 README, installation guide, FAQ, roadmap, and contribution guide preserved under `docs/legacy/`.
+- Documentation navigation and V1-to-V2 migration guidance added.
+
+### Release status
+- V2.0 remains under staged implementation and validation.
+- No stable V2.0.0 release is declared by this changelog entry.
 
 ---
 
-## [1.0.0] - Initial Release
+## [1.0.0] — Initial Release
 
 ### Added
-
 - Initial release of the SPARK Framework.
 - README documentation.
 - Framework documentation.
