@@ -24,7 +24,7 @@
 
 - [What is SPARK?](#what-is-spark)
 - [Why v2.0?](#why-v20)
-- [What SPARK is—and is not](#what-spark-is--and-is-not)
+- [What SPARK is—and is not](#what-spark-isand-is-not)
 - [The eight pillars](#the-eight-pillars)
 - [The prompt engineering lifecycle](#the-prompt-engineering-lifecycle)
 - [Get started](#get-started)
