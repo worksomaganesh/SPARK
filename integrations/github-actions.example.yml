@@ -1,0 +1,26 @@
+# Example only: copy into .github/workflows/ after reviewing cost and secret policy.
+name: SPARK Prompt Evaluation Example
+
+on:
+  pull_request:
+    paths:
+      - 'examples/v2/**'
+      - 'templates/**'
+      - 'adapters/**'
+      - 'evaluation/**'
+      - 'integrations/promptfoo/**'
+
+jobs:
+  prompt-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Promptfoo
+        run: npm install --global promptfoo@<PINNED_VERSION>
+      - name: Run evaluation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: promptfoo eval -c integrations/promptfoo/promptfooconfig.yaml
