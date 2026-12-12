@@ -15,7 +15,7 @@
 
 </div>
 
-> **Release status:** SPARK v2.0 documentation is being integrated and validated. The `main` branch is an active development target, not a published stable `v2.0.0` release. The [release-candidate audit](docs/RELEASE-CANDIDATE-AUDIT.md) records completed static checks and remaining release gates. A release will be announced only after those gates, tagging, and GitHub release publication.
+> **Release status:** SPARK v2.0 documentation is being integrated and validated. The `main` branch is an active development target, not a published stable `v2.0.0` release. The [release-candidate audit](docs/RELEASE-CANDIDATE-AUDIT.md) records completed static checks and remaining release gates. Follow the [release checklist](docs/RELEASE-CHECKLIST.md) before creating a stable tag or GitHub Release. A release will be announced only after those gates, tagging, and GitHub release publication.
 
 ---
 
