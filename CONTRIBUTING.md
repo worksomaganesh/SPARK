@@ -1,302 +1,75 @@
-Contributing to the SPARK Framework
+# Contributing to SPARK
 
-A Guide to Submitting SPARK Prompts, Templates, Specifications, and
-Documentation
+Thank you for helping improve SPARK (Specialized Prompt Architecture for Reliable Knowledge).
 
-1. Welcome & Vision
+SPARK v2 is a modular, provider-aware **prompt engineering framework**. Contributions should strengthen prompt design, adaptation, optimization, evaluation, reliability, security, lifecycle management, and integrations without turning SPARK into a model-training framework, agent runtime, orchestration platform, or application security product.
 
-Thank you for your interest in contributing to the SPARK Framework (Specialized
-Prompt Architecture for Reliable Knowledge)!
+## Start here
 
-Our mission is to transform natural language interaction with Large Language
-Models from informal, non-deterministic "trial-and-error prompting" into a
-modular, verifiable, and open-source software engineering discipline.
+- [SPARK v2 Core Specification](specification/v2/CORE-SPECIFICATION.md)
+- [Architecture](specification/v2/ARCHITECTURE.md)
+- [Contribution standards](governance/CONTRIBUTION-STANDARDS.md)
+- [Governance and change control](governance/README.md)
+- [Security and trust guidance](security/README.md)
+- [Implementation plan](V2-IMPLEMENTATION-PLAN.md)
 
-Whether you are fixing a typo in documentation, adding a production-ready prompt
-to our libraries, creating a new domain template, refining an AI platform field
-guide, or improving the core specification, your contributions are invaluable to
-the global AI engineering community.
+The original v1 contribution guidance is preserved at [docs/legacy/CONTRIBUTING-V1.md](docs/legacy/CONTRIBUTING-V1.md) for historical reference. New contributions should follow the v2 standards below.
 
-2. Code of Conduct
+## What you can contribute
 
-We are committed to fostering a welcoming, respectful, and inclusive community.
-By participating in this project, you agree to abide by our community standards:
+- Core specification, terminology, and architecture improvements.
+- Pillar documentation and practical engineering procedures.
+- Provider adapter guidance with exact API/model scope and current sources.
+- Prompt methodologies, templates, and reusable examples.
+- Optimization and evaluation workflows, metrics, datasets, and regression tests.
+- Security, privacy, reliability, and governance improvements.
+- Integrations and benchmark protocols with reproducible evidence.
 
-  - Be Respectful: Treat all contributors, maintainers, and community members
-    with professional courtesy, empathy, and respect.
-  - Be Constructive: Focus on constructive, evidence-based feedback during code
-    and prompt reviews.
-  - Be Inclusive: Encourage participation from contributors of all backgrounds,
-    skill levels, and disciplines.
-  - Focus on Quality: Prioritize technical rigor, clarity, and determinism in
-    all submitted prompt artifacts.
+## Quality expectations
 
-3. Ways You Can Contribute
+Contributions should identify their purpose, assumptions, intended users, and limitations. Distinguish normative requirements from informative recommendations. Use primary sources for provider, tool, security, and standards claims. Attribute third-party methods and respect applicable licenses.
 
-There are many ways to contribute to the SPARK Framework repository, regardless
-of whether you are a non-technical writer or a senior AI systems architect:
+Do not claim prompts guarantee deterministic behavior, correctness, security, or performance. Empirical claims require a reproducible evaluation description, model/configuration, dataset and evaluator versions, metrics, sample size, and known limitations.
 
-+-----------------------------------------------------------------------------------+
-|                            CONTRIBUTION OPPORTUNITIES                             |
-+-----------------------------------------------------------------------------------+
-|  1. SUBMIT SPARK PROMPTS   ──> Add tested prompts to our specialized libraries.   |
-|  2. CREATE TEMPLATES       ──> Author new domain templates in /templates.         |
-|  3. EXPAND FIELD GUIDES    ──> Add real-world platform examples to /examples.     |
-|  4. IMPROVE SPECIFICATIONS ──> Refine core specifications & guidelines.           |
-|  5. REPORT BUGS & ISSUES   ──> Submit hallucination reports or schema bug issues.|
-+-----------------------------------------------------------------------------------+
+For prompt templates, define the task, inputs and trust level, constraints, output contract, uncertainty/failure behavior, and verification approach as applicable. Avoid forcing every task into irrelevant sections.
 
-A. Submitting New SPARK Prompts
+## Security and privacy
 
-Contribute high-quality, fully populated SPARK prompts to our specialized prompt
-libraries (prompts/Business/, prompts/Coding/, prompts/Content/,
-prompts/Research/, prompts/AI-Agents/).
+Treat user and external content as untrusted data. Do not include secrets, credentials, proprietary customer data, or unnecessary personal data in public examples, prompts, test fixtures, or issue reports. Tool-related contributions must state that authorization, validation, and side-effect controls are enforced by the host application, not by prompt wording.
 
-B. Authoring Domain Templates
+Security- and privacy-sensitive changes should receive additional review. Follow [SPARK security guidance](security/README.md).
 
-Create new reusable domain templates in templates/ (e.g., templates/Legal.md,
-templates/Cybersecurity.md, templates/DataScience.md).
+## Change and review process
 
-C. Refining Field Guides & Platform Examples
+1. Explain the problem and proposed solution.
+2. Identify affected specification sections, pillars, adapters, templates, or examples.
+3. Classify the change (editorial, informative, normative, compatibility, security/privacy, or breaking).
+4. Include evidence, tests, and migration notes where relevant.
+5. Check relative links, examples, terminology, attribution, and licensing.
+6. Submit a focused pull request for review.
+7. Address reviewer feedback and document unresolved limitations.
 
-Expand our platform field guides in examples/ (ChatGPT.md, Claude.md, Gemini.md,
-Cursor.md) with real-world, high-density prompt transformations.
+For changes that affect conformance, security boundaries, adapter contracts, or compatibility, use [governance/change control](governance/CHANGE-CONTROL.md). Maintainers may request more evidence, defer, or decline work outside SPARK's scope.
 
-D. Framework & Specification Enhancements
+## Pull request checklist
 
-Improve core architectural specifications (SPARK-Specification.md, Framework.md,
-Philosophy.md, Best-Practices.md, Common-Mistakes.md).
+- [ ] Scope aligns with SPARK v2.
+- [ ] Purpose, rationale, and change class are clear.
+- [ ] Normative language is used consistently.
+- [ ] Primary sources and third-party attribution are included.
+- [ ] Licensing and permitted use are checked.
+- [ ] Relative links and examples are valid.
+- [ ] Tests or evaluation evidence are included where relevant.
+- [ ] Security and privacy implications are documented.
+- [ ] Known limitations and migration impacts are stated.
+- [ ] No secrets or unnecessary personal data are included.
 
-E. Reporting Issues & Prompt Hallucinations
+## Repository workflow
 
-Open GitHub Issues to report edge-case failures, schema drift, or
-non-deterministic behaviors observed in existing prompts.
+Use a focused topic branch in your own fork, make reviewable commits, and open a pull request against the repository's default branch. Do not submit unrelated formatting or generated-file changes in the same pull request.
 
-4. Prompt Quality & Submission Guidelines
+## Conduct and licensing
 
-To maintain enterprise-grade quality across the repository, all submitted
-prompts MUST adhere to strict quality control standards.
+Be respectful, constructive, and evidence-led. By submitting a contribution, you confirm that you have the right to submit it and agree that accepted contributions are distributed under the repository's stated license. Do not submit confidential third-party material.
 
-4.1 Strict SPARK v1.0 Compliance
-
-Every submitted prompt MUST strictly follow the canonical 8-block SPARK
-architecture:
-
-# 1. ROLE & IDENTITY
-## 1.1 Role
-## 1.2 Cognitive Style
-## 1.3 Tone & Voice
-
----
-
-# 2. OBJECTIVE
-## 2.1 Primary Goal
-## 2.2 Success Criteria
-## 2.3 Non-Goals
-
----
-
-# 3. CONTEXT
-## 3.1 Background & Domain
-## 3.2 System & Technical Constraints
-## 3.3 Target Audience / Consumer
-
----
-
-# 4. EXECUTION
-## 4.1 Step-by-Step Logic
-## 4.2 Guardrails
-## 4.3 Fallback & Edge Case Handling
-
----
-
-# 5. OUTPUT SPECIFICATION
-## 5.1 Format & Structure
-## 5.2 Syntactical Rules
-## 5.3 Schema & Field Definitions
-
----
-
-# 6. EXAMPLES
-## 6.1 Standard Example
-## 6.2 Edge-Case Example
-
----
-
-# 7. VERIFICATION & REFINEMENT
-## 7.1 Pre-Output Audit Checklist
-## 7.2 Self-Correction Loop
-
----
-
-# 8. NOTES
-## 8.1 Operational Metadata
-## 8.2 Model Adaptation Notes
-
-[!IMPORTANT] Prompts that omit core SPARK sections or use informal, unstructured
-narrative text will be requested to be refactored before merging.
-
-4.2 Quality Standards & Anti-Hallucination Rules
-
-  - No Unbounded Logic: Every prompt MUST include explicit stopping criteria,
-    input validation, and fallback rules in Section 4.3.
-  - Capitalized Guardrails: Positive and negative boundaries in Section 4.2 MUST
-    use capitalized MUST and MUST NOT syntax.
-  - No Buzzword Fluff: Prompts MUST explicitly forbid generic marketing
-    buzzwords (revolutionary, seamless, game-changing, next-gen) in Section 4.2.
-  - No Unrealistic Claims: Prompts MUST NOT encourage harmful, unethical,
-    illegal, or deceptive practices.
-  - Deterministic Schemas: All structured data requests MUST supply full, valid
-    schemas (JSON Schema, OpenAPI 3.0, YAML, or TypeScript interfaces) in
-    Section 5.3.
-
-4.3 Mandatory Multi-Model Testing
-
-Before submitting a prompt, you MUST test it on at least one major frontier LLM
-engine:
-
-  - OpenAI ChatGPT (GPT-4o or o1)
-  - Anthropic Claude (Claude 3.5 Sonnet)
-  - Google Gemini (Gemini 1.5 Pro)
-  - Cursor AI Code Editor
-
-Verify that the model output contains zero conversational preamble text,
-adheres 100% to the requested schema, and respects all Section 4.2 guardrails.
-
-4.4 File Naming & Directory Conventions
-
-  - File Format: All files MUST be valid CommonMark Markdown (.md).
-  - Naming Style: Use kebab-case for file names (e.g., async-fastapi-service.md,
-    customer-discovery-script.md).
-  - Directory Layout:
-      - New Domain Templates → templates/YourTemplate.md
-      - New Platform Examples \rightarrow examples/YourPlatform.md
-      - New Library Prompts \rightarrow prompts/CategoryName/prompt-name.md
-
-5. Git & GitHub Contribution Workflow
-
-Follow this step-by-step Git workflow to submit your contributions:
-
-+-----------------------------------------------------------------------------------+
-|                             GIT CONTRIBUTION WORKFLOW                             |
-+-----------------------------------------------------------------------------------+
-|  STEP 1: Fork the official SPARK repository on GitHub                            |
-|  STEP 2: Clone your fork locally (`git clone`)                                   |
-|  STEP 3: Create a feature branch (`git checkout -b feature/my-prompt`)           |
-|  STEP 4: Author and test your SPARK prompt or documentation                      |
-|  STEP 5: Commit changes using Conventional Commits (`git commit -m "feat: ..."`) |
-|  STEP 6: Push branch to your fork (`git push origin feature/my-prompt`)          |
-|  STEP 7: Open a Pull Request (PR) against SPARK's `main` branch                   |
-+-----------------------------------------------------------------------------------+
-
-Step 1: Fork the Repository
-
-Navigate to https://github.com/worksomaganesh/SPARK and click the Fork button
-near the top right corner to create your personal copy of the repository.
-
-Step 2: Clone Your Fork
-
-Open your terminal and clone your fork locally:
-
-git clone https://github.com/YOUR_USERNAME/spark.git
-cd spark
-
-Step 3: Create a Feature Branch
-
-Create a descriptive feature branch for your changes:
-
-git checkout -b feature/add-fintech-risk-prompt
-
-Step 4: Author & Test Your Changes
-
-Add your new prompt, template, or documentation update to the appropriate
-directory. Test your prompt against an LLM engine to verify output determinism
-and schema compliance.
-
-Step 5: Commit Changes
-
-Write clean, concise commit messages following the Conventional Commits
-specification:
-
-git add .
-git commit -m "feat(prompts): add FinTech risk audit prompt to business library"
-
-Common commit prefixes:
-
-  - feat: Adding a new prompt, template, skill, or specification.
-  - fix: Correcting an error, schema bug, or typo in an existing prompt or file.
-  - docs: Updating documentation files (README.md, Installation.md, FAQ.md).
-  - style: Fixing formatting, Markdown alignment, or whitespace.
-
-Step 6: Push to Your Fork
-
-Push your branch to your remote GitHub fork:
-
-git push origin feature/add-fintech-risk-prompt
-
-Step 7: Open a Pull Request (PR)
-
-Navigate to the original SPARK repository
-(https://github.com/worksomaganesh/SPARK) and click Compare & pull request.
-Fill out the Pull Request template checklist detailed below.
-
-6. Pull Request (PR) Review Process
-
-6.1 Copy-Pasteable PR Checklist
-
-When opening a Pull Request, copy and paste the following checklist into your PR
-description, marking completed items with an x ([x]):
-
-## Pull Request Summary
-- **Type of Contribution**: [ ] New Prompt | [ ] New Template | [ ] Documentation Fix | [ ] Framework Spec
-- **Target Category/File**: `prompts/Business/fintech-risk-audit.md`
-
-## SPARK v1.0 Quality Control Checklist
-- [ ] Prompt follows the official 8-block SPARK architecture (Sections 1 through 8).
-- [ ] Section 2.1 contains a single declarative primary goal statement.
-- [ ] Section 2.3 lists explicit Non-Goals to prevent scope creep.
-- [ ] Section 4.2 Guardrails use capitalized **MUST** and **MUST NOT** keywords.
-- [ ] Section 4.2 explicitly bans generic marketing hype words ("revolutionary", "seamless").
-- [ ] Section 5.3 contains a complete, non-placeholder schema definition.
-- [ ] Section 7.1 contains a binary (YES/NO) pre-output audit checklist.
-- [ ] Prompt has been tested on at least one LLM (ChatGPT / Claude / Gemini / Cursor).
-- [ ] Markdown formatting renders cleanly without broken syntax or code blocks.
-- [ ] File name uses valid `kebab-case.md` naming convention.
-
-6.2 Review Timelines & Merge Criteria
-
-1.  Automated Verification: GitHub Actions will run automated linter checks on
-    your PR to verify Markdown formatting and structural heading hierarchies.
-2.  Maintainer Review: A SPARK maintainer will review your submission within 48
-    to 72 hours.
-3.  Feedback & Revisions: If changes are requested, address the feedback in your
-    feature branch and push new commits. The PR will update automatically.
-4.  Merging: Once approved by at least one core maintainer, your PR will be
-    merged into the main branch!
-
-7. Licensing & Contributor Agreement
-
-By submitting a Pull Request to the SPARK Framework repository, you agree that
-your contributions will be licensed under the repository's open-source MIT
-License.
-
-You confirm that:
-
-  - You are the sole author of the submitted content or have the legal right to
-    submit it.
-  - The submitted content does not violate any third-party copyrights,
-    trademarks, or proprietary trade secrets.
-  - The submitted content is free of malicious, harmful, or deceptive
-    code/prompt instructions.
-
-8. Questions & Getting Help
-
-If you have questions before contributing or need help structuring a prompt:
-
-  - GitHub Discussions: Join our community discussions at
-    https://github.com/worksomaganesh/SPARK/discussions.
-  - GitHub Issues: Open an issue for bug reports or feature requests at
-    https://github.com/worksomaganesh/SPARK/issues.
-
-Thank you for helping build the world's highest-quality prompt engineering
-framework!
+Thank you for contributing to SPARK.
