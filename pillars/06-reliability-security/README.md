@@ -11,7 +11,6 @@ This pillar addresses prompt-level reliability practices, trust boundaries, inje
 ## Threat and failure model
 
 Consider at least:
-
 - ambiguous, incomplete, contradictory, or malformed inputs;
 - prompt injection in user messages, retrieved documents, web pages, or tool outputs;
 - attempts to exfiltrate secrets or cross tenant boundaries;
@@ -21,7 +20,7 @@ Consider at least:
 - model, provider, network, and dependency failures;
 - changes in model behavior, API defaults, or context truncation.
 
-Document the assets, trust boundaries, attacker capabilities, impact, and mitigations relevant to the application.
+Document assets, trust boundaries, attacker capabilities, impact, and mitigations relevant to the application. Use the [SPARK threat model](../../security/THREAT-MODEL.md) to structure the assessment.
 
 ## Trust separation
 
@@ -30,6 +29,7 @@ Document the assets, trust boundaries, attacker capabilities, impact, and mitiga
 - Use delimiters and explicit wording to clarify how data should be interpreted, but do not assume delimiters prevent injection.
 - Minimize sensitive information placed in prompts.
 - Do not include credentials, API keys, or secrets in prompt text or evaluation fixtures.
+- Follow the dedicated [prompt-injection guidance](../../security/PROMPT-INJECTION.md).
 
 ## Controls outside the prompt
 
@@ -43,7 +43,11 @@ The host application MUST enforce:
 - rate limits, budgets, and abuse controls;
 - audit logs and incident response.
 
-A prompt that says “never access another user's records” is not an access-control system. Tool permissions must be checked by trusted application code at execution time.
+A prompt that says “never access another user's records” is not an access-control system. Tool permissions must be checked by trusted application code at execution time. See [output and tool security](../../security/OUTPUT-AND-TOOL-SECURITY.md).
+
+## Privacy and data handling
+
+Minimize prompt content, document provider and recipient data flows, define retention and access rules, and protect evaluation fixtures and logs. See [privacy and data handling](../../security/PRIVACY-DATA-HANDLING.md).
 
 ## Reliability patterns
 
@@ -55,10 +59,7 @@ A prompt that says “never access another user's records” is not an access-co
 - Make failure states explicit instead of fabricating a successful answer.
 - Add human review proportional to impact and reversibility.
 - Monitor live failures and feed sanitized examples into regression suites.
-
-## Output and action safety
-
-Treat model output as untrusted input to downstream systems. Validate schema, ranges, identifiers, and business rules before use. For irreversible or high-impact actions, require independent authorization and an approval step. Do not execute free-form model text as code, SQL, shell commands, or privileged instructions.
+- Follow [failure and incident response guidance](../../security/FAILURE-AND-INCIDENT-RESPONSE.md).
 
 ## Security test cases
 
@@ -75,3 +76,12 @@ A workflow is ready for its declared risk level when trust boundaries are docume
 ## Boundary
 
 No prompt architecture can guarantee security or eliminate hallucinations and injection. Defense must be layered, continuously tested, and owned by the application operator.
+
+## Further guidance
+
+- [Security documentation index](../../security/README.md)
+- [Threat model](../../security/THREAT-MODEL.md)
+- [Prompt injection](../../security/PROMPT-INJECTION.md)
+- [Output and tool security](../../security/OUTPUT-AND-TOOL-SECURITY.md)
+- [Privacy and data handling](../../security/PRIVACY-DATA-HANDLING.md)
+- [Failure and incident response](../../security/FAILURE-AND-INCIDENT-RESPONSE.md)
