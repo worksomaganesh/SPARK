@@ -40,7 +40,7 @@ As reviewed on **2026-12-13**, Google's Gemini Interactions API documentation st
 
 Use consented, licensed, synthetic, or otherwise authorised cases. Record provenance and permitted use. Remove unnecessary personal data. Restrict access to sensitive datasets. Avoid leakage between optimization and held-out test sets. Define who may export, publish, or reuse evaluation artifacts.
 
-## 6. Prompt and telemetry design
+## 7. Prompt and telemetry design
 
 Do not insert sensitive fields into system prompts merely for convenience. Avoid storing user-specific secrets in reusable prompt templates or persistent memory. Log event metadata where possible rather than full content; if content capture is necessary for debugging, apply explicit access, purpose, retention, and redaction controls.
 
