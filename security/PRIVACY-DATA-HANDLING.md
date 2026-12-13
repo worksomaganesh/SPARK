@@ -32,7 +32,11 @@ Verify the current contract, product settings, and provider documentation for th
 
 Define retention periods for prompts, outputs, tool traces, and evaluation data. Restrict access by role and purpose. Protect storage and transfers. Implement deletion and correction workflows where applicable. Ensure logs do not inadvertently become a secondary repository of sensitive content.
 
-## 5. Evaluation-data governance
+## 5. Provider-specific data-handling example (date-scoped)
+
+As reviewed on **2026-12-13**, Google's Gemini Interactions API documentation states that interactions are stored by default to support server-side state and observability. The documentation describes `store=false` as an opt-out, but says this is incompatible with `previous_interaction_id` conversation continuity and background execution. It also describes tier-dependent retention periods and project retention controls. Treat these details as a dated example, not a universal Google policy: verify the exact API surface, account tier, project configuration, data-retention terms, and regional requirements before sending sensitive information. See the [Interactions API overview](https://ai.google.dev/gemini-api/docs/interactions-overview).
+
+## 6. Evaluation-data governance
 
 Use consented, licensed, synthetic, or otherwise authorised cases. Record provenance and permitted use. Remove unnecessary personal data. Restrict access to sensitive datasets. Avoid leakage between optimization and held-out test sets. Define who may export, publish, or reuse evaluation artifacts.
 
