@@ -34,6 +34,19 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 - [x] No measured benchmark claims are published; included datasets are synthetic fixtures.
 - [x] Synthetic fixtures and illustrative configurations are not described as measured model performance.
 
+## Repository hardening — protect `main`
+
+Branch protection is not currently active. Before publication, configure a repository ruleset manually:
+
+1. Open the repository on GitHub and go to **Settings → Rules → Rulesets → New ruleset → New branch ruleset**.
+2. Name it `Protect main`, set enforcement to **Active**, and target the branch `main`.
+3. Enable **Require a pull request before merging** if future changes should not be pushed directly to `main`.
+4. Enable **Require status checks to pass before merging** and add the check named `Static integrity checks`.
+5. Enable **Block force pushes** and **Restrict deletions**. Keep any admin bypass deliberate and limited.
+6. Save the ruleset, then verify that the ruleset is active and that the required check is recognized.
+
+GitHub's official guide: [Create a repository ruleset](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository). Required status checks are enforced before merging into the targeted branch.
+
 ## Gate C — Release metadata
 
 - [ ] At the publication cut, convert `CHANGELOG.md` from `[Unreleased]` to a dated `[2.0.0]` section in the same release commit/tag operation; keep it `[Unreleased]` until that operation is possible.
