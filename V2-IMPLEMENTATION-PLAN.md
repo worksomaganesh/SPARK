@@ -32,7 +32,7 @@ This plan tracks the staged v2.0 implementation. The requested working target is
 ## Status
 
 - [x] Batch 0 — repository baseline inspected.
-- [x] Batch 1 — V2 foundation files present on `main`; final consistency review completed in Batch 9.
+- [x] Batch 1 — V2 foundation files present on `main`; final consistency review completed and the Core Specification approved as normative v2.0 on 2026-12-13.
 - [x] Batch 2 — eight pillar documents present on `main`.
 - [x] Batch 3 — methodology selection guide and task templates present on `main`.
 - [x] Batch 4 — provider adapter contract, capability registry, and provider-specific guidance present on `main`.
