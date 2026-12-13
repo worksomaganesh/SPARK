@@ -26,7 +26,8 @@ For Interactions API integrations, review server-side state and data-retention b
 - [ ] Record caching/grounding configuration and returned metadata.
 
 ## Official references
-- Gemini API: https://ai.google.dev/gemini-api/docs
+- Gemini API overview: https://ai.google.dev/gemini-api/docs
+- Interactions API overview: https://ai.google.dev/gemini-api/docs/interactions-overview
 - Function calling: https://ai.google.dev/gemini-api/docs/function-calling
 - Structured output: https://ai.google.dev/gemini-api/docs/structured-output
 - Models: https://ai.google.dev/gemini-api/docs/models
