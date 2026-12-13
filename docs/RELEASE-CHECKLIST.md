@@ -5,7 +5,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Latest verified CI run before this approval/documentation refresh: passed on `52910924805acc13da8cd650de1baf0e72300920`; a final post-refresh run must also pass.
+- Latest post-approval CI run: [run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed on commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` (105 Markdown files, 280 link references, 2 JSON files, 12 JSONL records).
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
 - Changelog: `[Unreleased]` intentionally retained until tag and publication.
@@ -28,7 +28,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 - [x] Re-run repository-wide Markdown relative-link checks through the automated validator.
 - [x] Re-parse all JSON, JSONL, and YAML artifacts through the automated validator.
-- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; the validator has passed. Verify the latest post-approval run before publication.
+- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; post-approval run [49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed.
 - [x] Live provider evaluation was not run. This is disclosed in the audit, and the release makes no claim of tested provider/model compatibility. A live smoke test is required before making such a claim, not to publish the documentation specification itself.
 - [x] Provider/model/API/tool versions, run dates, case counts, and outcomes are not represented as tested because no live evaluation was run.
 - [x] No measured benchmark claims are published; included datasets are synthetic fixtures.
