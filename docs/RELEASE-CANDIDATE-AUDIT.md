@@ -1,10 +1,11 @@
 # SPARK v2.0 — Release Candidate Audit
 
-**Audit date:** 2026-12-12  
+**Audit date:** 2026-12-13  
 **Audited branch:** `main`  
 **Initial full-tree audit snapshot:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
-**Final follow-up verification snapshot:** `34aa27f818af53487f7db1a8581bb1140484d06f`  
-**Audit outcome:** Static documentation and structured-artifact checks passed. **The repository is not yet approved for stable v2.0.0 publication.**
+**Final follow-up verification snapshot before this audit update:** `9e0f4f9640132e34906e9ffe945b42c4ea7124fe`  
+**Owner approval:** Normative Core Specification approved on 2026-12-13.  
+**Audit outcome:** Static documentation and structured-artifact checks passed; owner approval is recorded. **The annotated `v2.0.0` tag and GitHub Release remain unpublished.**
 
 ## 1. Repository inventory
 
@@ -12,12 +13,13 @@ The audited `main` tree contained:
 
 | Artifact type | Count |
 |---|---:|
-| All Git tree entries (files and directories) | 149 |
-| Files | 112 |
-| Markdown files | 102 |
+| All Git tree entries (files and directories) | 158 |
+| Files | 118 |
+| Markdown files | 105 |
 | JSON files | 2 |
 | JSONL datasets | 2 |
-| YAML/YML files | 3 |
+| YAML/YML files | 4 |
+| Python validation scripts | 1 |
 
 The five original V1 documentation snapshots and the original V1 Claude skill are preserved under `docs/legacy/`; `skills/Claude-Skill.md` now contains the V2 prompt-engineering workflow.
 
@@ -25,12 +27,12 @@ The five original V1 documentation snapshots and the original V1 Claude skill ar
 
 | Check | Result | Notes |
 |---|---|---|
-| Active Markdown relative links | PASS | 96 non-snapshot Markdown files scanned; 224 relative link references checked; 0 broken paths. A follow-up scan of recently modified files also found 0 broken links. |
+| Active Markdown links and anchors | PASS | 105 Markdown files discovered; the validator excludes preserved `docs/legacy/` snapshots from active link resolution and checks the remaining Markdown link targets/anchors. The passing run checked 277 link references on its commit; run the workflow again after the final audit commit. |
 | JSON syntax | PASS | Both JSON files parsed successfully. |
 | JSON Schema | PASS | Draft 2020-12 meta-schema check passed; the existing V1 sample record validated against its V1 schema. |
 | JSONL syntax | PASS | 12 of 12 synthetic dataset records parsed successfully. |
-| YAML syntax | PASS | Promptfoo config, four-case test file, and GitHub Actions example parsed successfully. |
-| Documentation version consistency | PASS with release gate | README and changelog identify V2 as in development / Unreleased; Core Specification remains Draft. |
+| YAML syntax | PASS | Promptfoo config, four-case test file, illustrative Actions example, and active repository-validation workflow parsed successfully. |
+| Documentation version consistency | PASS with publication gate | Core Specification is Approved; README and Changelog clearly state approved but not yet published; Changelog remains `[Unreleased]` until the tag/release operation. |
 | External reference review | PASS for cited sources | Current official documentation links were checked on the audit date; volatile claims are explicitly date-scoped. |
 | V1 preservation | PASS | Original V1 README, Installation, FAQ, Roadmap, CONTRIBUTING, and Claude Skill snapshots are present. |
 
@@ -53,11 +55,11 @@ The benchmark datasets are synthetic fixtures. No measured benchmark results or 
 
 ## 4. Current official references reviewed
 
-The following primary documentation was reviewed on 2026-12-12. Provider and third-party API behavior can change; these checks do not guarantee future compatibility.
+The following primary documentation was reviewed on 2026-12-13. Provider and third-party API behavior can change; these checks do not guarantee future compatibility.
 
 - OpenAI API: [Responses](https://developers.openai.com/api/reference/responses/overview), [Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs), [Tools](https://developers.openai.com/api/docs/guides/tools).
-- Anthropic: [API overview](https://docs.anthropic.com/en/api/overview), [Prompt engineering overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview).
-- Google Gemini: [Function calling](https://ai.google.dev/gemini-api/docs/function-calling), [Structured output](https://ai.google.dev/gemini-api/docs/structured-output).
+- Anthropic: [API overview](https://platform.claude.com/docs/en/api/overview), [Prompt engineering overview](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview), [Tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview).
+- Google Gemini: [Interactions API](https://ai.google.dev/gemini-api/docs/interactions-overview), [Function calling](https://ai.google.dev/gemini-api/docs/function-calling), [Structured output](https://ai.google.dev/gemini-api/docs/structured-output).
 - DSPy: [GEPA API overview](https://dspy.ai/api/optimizers/GEPA/overview/).
 - Promptfoo: [Test cases](https://www.promptfoo.dev/docs/configuration/test-cases/), [JavaScript assertions](https://www.promptfoo.dev/docs/configuration/expected-outputs/javascript/), [Red-team configuration](https://www.promptfoo.dev/docs/red-team/configuration/).
 - Security: [OWASP LLM01:2026 Prompt Injection](https://genai.owasp.org/llm2026/llm012026-prompt-injection/), [NIST AI RMF Generative AI Profile](https://doi.org/10.6028/NIST.AI.600-1).
@@ -67,19 +69,20 @@ The following primary documentation was reviewed on 2026-12-12. Provider and thi
 | Item | Current state | Required before stable release |
 |---|---|---|
 | Extra branch | Final branch inventory now returns only `main`; the stale `release/v2.0.0` branch is no longer present. | PASS — single-branch policy satisfied at final verification. |
-| Core specification status | `specification/v2/CORE-SPECIFICATION.md` is marked Draft for staged implementation. | Complete the final normative/editorial review and approve its release status. |
-| Live integration evidence | Promptfoo and provider examples were not executed against a real provider. | Configure a reviewed model ID and credentials outside the repository; run the smoke evaluation and record tool/model versions and results. |
+| Core specification status | Owner approval recorded; `specification/v2/CORE-SPECIFICATION.md` is marked Approved as normative v2.0. | PASS — approval record dated 2026-12-13. |
+| Live integration evidence | Promptfoo/provider examples were not executed against a real provider; model ID remains a placeholder. | No provider compatibility claim is made. Run and record the smoke evaluation before making a tested-compatibility claim. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
-| CI | Credential-free static validation workflow is enabled; first run passed on commit `34aa27f818af53487f7db1a8581bb1140484d06f`. Branch protection is still disabled. | Keep the workflow active and consider requiring its check through branch protection before release. |
+| CI | Credential-free static validation workflow is enabled; passing runs exist, including [run 48939049256](https://github.com/worksomaganesh/SPARK/actions/runs/48939049256). | PASS for static CI. Re-run on the final publication commit. |
 | Branch protection | `main` currently has no branch protection / required status checks configured. | Consider enabling appropriate protection and review requirements before accepting post-release changes. |
-| GitHub release | No Git tag or GitHub Release is currently published. The available GitHub connection in this session supports read operations and file/branch updates but exposes no tag-creation or release-publication action. | Use the release checklist after approval to create the immutable `v2.0.0` tag and matching GitHub Release; independently verify both. |
+| Git tag and GitHub release | Not created. The connected GitHub toolset exposes no tag-creation or release-publication mutation. | Use a trusted Git checkout or authorized release workflow to create the annotated tag and matching GitHub Release, then independently verify both. |
 
 ## 6. Final assessment
 
-**Documentation integrity:** PASS; the new repeatable CI validator passed on the follow-up commit.  
-**Static CI:** PASS (`48938966398`).  
-**Live provider integration execution:** NOT RUN.  
-**Benchmark evidence:** NOT RUN.  
-**Stable release readiness:** **BLOCKED** pending owner approval, remaining release gates, and tag/release publication.
+**Documentation integrity:** PASS for the recorded automated checks.  
+**Normative Core Specification approval:** PASS (2026-12-13).  
+**Static CI:** PASS on verified commits; final post-edit run must also pass.  
+**Live provider integration execution:** NOT RUN; no compatibility claim is made.  
+**Measured benchmark evidence:** NOT RUN; no measured benchmark claims are published.  
+**Publication status:** **PENDING** branch-protection decision, immutable tag creation, GitHub Release publication, and independent verification.
 
 Do not describe this audit as certification, production security assurance, provider compatibility testing, or proof of model quality. It establishes the repository's static documentation and artifact state at the audited commit only.
