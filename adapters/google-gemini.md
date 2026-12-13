@@ -9,7 +9,7 @@ The current Google AI for Developers documentation recommends the **Interactions
 For Interactions API integrations, review server-side state and data-retention behavior explicitly. Current documentation states that interactions are stored by default; `store=false` opts out of storage but is incompatible with `previous_interaction_id` continuity and background execution. Re-check the current API and data-retention docs for the exact account tier and project settings.
 
 ## Mapping considerations
-- Map canonical instructions to Gemini system instruction and content/part structures.
+- Map canonical instructions to the selected API's system-instruction and content/part structures.
 - Treat text, image, audio, video, and document inputs as distinct modality paths; verify selected model modalities and limits.
 - Function calling returns a structured function-call proposal; the application executes the function and sends the result back. It does not grant execution privileges.
 - Use response schema / structured output only where supported by the selected model and request configuration. Validate resulting data and handle blocked or incomplete responses.
