@@ -26,8 +26,8 @@ The repository owner approved the V2 Core Specification as the normative v2.0 sp
 - Release-candidate audit, final publication checklist, guarded release-notes template, and documented owner approval record added; automated static CI passes. Git tag and GitHub Release publication remain pending.
 
 ### Release status
-- V2.0 remains under staged implementation and validation.
-- No stable V2.0.0 release is declared by this changelog entry.
+- The V2 Core Specification is approved as the normative v2.0 specification.
+- No stable V2.0.0 release is declared by this changelog entry until the matching Git tag and GitHub Release are published.
 
 ---
 
