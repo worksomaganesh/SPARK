@@ -18,7 +18,7 @@ For Interactions API integrations, review server-side state and data-retention b
 - Do not infer capabilities from a Gemini model family name alone.
 
 ## Adapter checklist
-- [ ] Record exact model ID and API surface (Gemini API or Vertex AI).
+- [ ] Record exact model ID and API surface (`Interactions API`, `generateContent`, or Vertex AI).
 - [ ] Verify supported input/output modalities and context limits.
 - [ ] Verify function calling and response-schema support independently.
 - [ ] Test safety blocks, malformed function calls, incomplete outputs, and API errors.
