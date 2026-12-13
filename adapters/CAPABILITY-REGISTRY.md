@@ -1,6 +1,6 @@
 # Provider Capability Registry
 
-**Documentation evidence checked:** 2026-12-12. Re-check the linked provider documentation before any production use; this date is not a guarantee that a capability remains available.
+**Documentation evidence checked:** 2026-12-13. Re-check the linked provider documentation before any production use; this date is not a guarantee that a capability remains available.
 
 This registry defines how SPARK records provider capabilities. It is not a permanent feature comparison chart. Support varies by API, model, snapshot, region, account tier, and date.
 
