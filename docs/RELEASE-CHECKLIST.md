@@ -5,7 +5,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Latest post-approval CI run: [run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed on commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` (105 Markdown files, 280 link references, 2 JSON files, 12 JSONL records).
+- Recorded post-approval CI run: [run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed on commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` (105 Markdown files, 280 link references, 2 JSON files, 12 JSONL records). The workflow reruns automatically on later commits; the repository Actions tab and status badge show the latest revision's result.
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
 - Changelog: `[Unreleased]` intentionally retained until tag and publication.
