@@ -16,6 +16,7 @@ The repository owner approved the V2 Core Specification as the normative v2.0 sp
 - Evaluation methodology, metrics, dataset split guidance, regression testing, Promptfoo guidance, and report template.
 - Security and governance guides covering threat modelling, prompt injection, tool security, privacy, incident response, and change control.
 - V2 practical examples, synthetic benchmark fixtures, benchmark protocol, optional integrations, and Claude prompt-engineering skill.
+- Repeatable repository validator, pinned developer dependency, and automated GitHub Actions static-validation workflow.
 
 ### Changed
 - Root README repositioned around the V2 prompt-system lifecycle.
