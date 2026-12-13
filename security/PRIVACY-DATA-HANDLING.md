@@ -44,7 +44,7 @@ Use consented, licensed, synthetic, or otherwise authorised cases. Record proven
 
 Do not insert sensitive fields into system prompts merely for convenience. Avoid storing user-specific secrets in reusable prompt templates or persistent memory. Log event metadata where possible rather than full content; if content capture is necessary for debugging, apply explicit access, purpose, retention, and redaction controls.
 
-## 7. Review checklist
+## 8. Review checklist
 
 - [ ] Data flow and recipient inventory completed.
 - [ ] Data minimization and redaction requirements documented.
