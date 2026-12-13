@@ -1,6 +1,12 @@
 # Google Gemini Adapter Notes
 
-**Scope:** Gemini API integrations. Gemini API and Vertex AI may expose different surfaces and constraints; identify the exact integration.
+**Scope:** Gemini API integrations. Gemini API and Vertex AI may expose different surfaces and constraints; identify the exact integration. **Official documentation reviewed:** 2026-12-13.
+
+## API-surface selection
+
+The current Google AI for Developers documentation recommends the **Interactions API** for new Gemini API projects and describes it as generally available as of June 2026. The original `generateContent` API remains supported but is described as legacy. Vertex AI is a separate integration surface. Record which API is used; do not treat request fields, feature support, or lifecycle behavior as interchangeable.
+
+For Interactions API integrations, review server-side state and data-retention behavior explicitly. Current documentation states that interactions are stored by default; `store=false` opts out of storage but is incompatible with `previous_interaction_id` continuity and background execution. Re-check the current API and data-retention docs for the exact account tier and project settings.
 
 ## Mapping considerations
 - Map canonical instructions to Gemini system instruction and content/part structures.
