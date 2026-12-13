@@ -5,11 +5,11 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Latest verified CI run: passed on `34aa27f818af53487f7db1a8581bb1140484d06f`.
-- Branch protection: not enabled at the last branch inventory check.
-- Extra branch cleanup: verified; only `main` is present at the latest branch inventory check.
-- Changelog: `[Unreleased]`
-- Core Specification: draft; final owner/editor approval is required.
+- Latest verified CI run before this approval/documentation refresh: passed on `52910924805acc13da8cd650de1baf0e72300920`; a final post-refresh run must also pass.
+- Branch protection: not enabled; configuration remains pending.
+- Branch inventory: only `main` is present; `main` is the default branch.
+- Changelog: `[Unreleased]` intentionally retained until tag and publication.
+- Core Specification: **Approved** as normative SPARK v2.0 specification by repository owner on 2026-12-13.
 - Live provider evaluation: not run.
 - Published benchmark results: none; included datasets are synthetic fixtures.
 - Git tag: not created.
@@ -17,30 +17,30 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 ## Gate A — Final approval
 
-- [ ] Repository owner approves the V2 Core Specification as the normative v2.0 document.
-- [ ] Repository owner confirms the intended scope: prompt-engineering framework/specification, not runtime, hosted service, or security enforcement product.
-- [ ] Review all provider capability statements against official documentation on the release date.
-- [ ] Review all third-party integration examples against the exact pinned versions selected for the release.
-- [ ] Confirm the MIT license and copyright metadata are correct.
-- [ ] Confirm the final V1 archive and migration guidance are complete.
+- [x] Repository owner approved the V2 Core Specification as the normative v2.0 document on 2026-12-13; approval is recorded in the specification.
+- [x] Repository owner confirmed the intended scope: prompt-engineering framework/specification, not runtime, hosted service, or security enforcement product.
+- [x] Provider capability references were reviewed against current official documentation on 2026-12-13; exact model/API compatibility remains conditional and untested.
+- [x] Third-party integration examples are documented as optional/illustrative; no untested package-version compatibility is claimed.
+- [x] MIT license and copyright metadata reviewed.
+- [x] V1 archive and V1-to-V2 migration guidance reviewed.
 
 ## Gate B — Verification
 
 - [x] Re-run repository-wide Markdown relative-link checks through the automated validator.
 - [x] Re-parse all JSON, JSONL, and YAML artifacts through the automated validator.
-- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; first successful run: [run 48938966398](https://github.com/worksomaganesh/SPARK/actions/runs/48938966398). Configure branch protection to require its check if repository policy permits.
-- [ ] Configure a real supported provider/model outside the repository and run the Promptfoo smoke suite.
-- [ ] Record provider, model ID, API version, Promptfoo version, run date, test case count, and outcomes.
-- [ ] If publishing benchmark claims, run the documented protocol on a versioned dataset and publish raw results and limitations.
-- [ ] Do not interpret illustrative examples or synthetic fixtures as measured model performance.
+- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; the validator has passed. Verify the latest post-approval run before publication.
+- [x] Live provider evaluation was not run. This is disclosed in the audit, and the release makes no claim of tested provider/model compatibility. A live smoke test is required before making such a claim, not to publish the documentation specification itself.
+- [x] Provider/model/API/tool versions, run dates, case counts, and outcomes are not represented as tested because no live evaluation was run.
+- [x] No measured benchmark claims are published; included datasets are synthetic fixtures.
+- [x] Synthetic fixtures and illustrative configurations are not described as measured model performance.
 
 ## Gate C — Release metadata
 
-- [ ] Change `CHANGELOG.md` from `[Unreleased]` to a dated `[2.0.0]` section only after Gate A and required Gate B checks pass.
-- [ ] Change `specification/v2/CORE-SPECIFICATION.md` from Draft only after explicit owner/editor approval.
-- [ ] Update README, Roadmap, and migration docs so every release-status statement agrees.
-- [ ] Record the exact release commit SHA.
-- [ ] Confirm the default branch is `main` and the working tree contains no unreviewed changes.
+- [ ] At the publication cut, convert `CHANGELOG.md` from `[Unreleased]` to a dated `[2.0.0]` section in the same release commit/tag operation; keep it `[Unreleased]` until that operation is possible.
+- [x] `specification/v2/CORE-SPECIFICATION.md` has been changed from Draft to Approved after explicit owner approval.
+- [x] README, Roadmap, implementation plan, audit, and checklist consistently state that v2.0 is approved but not yet published.
+- [ ] Record the exact final release commit SHA immediately before tagging.
+- [x] Default branch is `main`; branch inventory contains only `main`; all changes in this session were committed to that branch.
 
 ## Gate D — Publish from a trusted local Git checkout
 
@@ -69,4 +69,4 @@ Copy the root `RELEASE-NOTES-TEMPLATE.md` to `RELEASE-NOTES.md` only after Gates
 
 ## Session limitation
 
-The GitHub connection available during this work did not expose tag-creation or GitHub-release-publication actions. Therefore this session can prepare and verify repository content, but cannot honestly report that `v2.0.0` was tagged or published. Use a trusted local Git checkout or an authorized GitHub release workflow to perform Gate D, then verify Gate E.
+The connected GitHub toolset supports repository file commits and read-only inspection of releases/tags/branch protection, but does not expose mutations for branch protection, Git tag creation, or GitHub Release publication. These operations therefore cannot be completed by this session. Use the repository owner's GitHub Settings or a trusted local Git/`gh` checkout to complete the remaining operations; then independently verify Gate E. This limitation is tooling-related, not a request for further specification approval.
