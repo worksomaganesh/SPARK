@@ -3,7 +3,7 @@
 **Audit date:** 2026-12-13  
 **Audited branch:** `main`  
 **Initial full-tree audit snapshot:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
-**Final follow-up verification snapshot before this audit update:** `9e0f4f9640132e34906e9ffe945b42c4ea7124fe`  
+**Final follow-up verification snapshot before this audit update:** `65f8684797bff6065ebd0b6f01bfbdbefbf11650`  
 **Owner approval:** Normative Core Specification approved on 2026-12-13.  
 **Audit outcome:** Static documentation and structured-artifact checks passed; owner approval is recorded. **The annotated `v2.0.0` tag and GitHub Release remain unpublished.**
 
@@ -27,7 +27,7 @@ The five original V1 documentation snapshots and the original V1 Claude skill ar
 
 | Check | Result | Notes |
 |---|---|---|
-| Active Markdown links and anchors | PASS | 105 Markdown files discovered; the validator excludes preserved `docs/legacy/` snapshots from active link resolution and checks the remaining Markdown link targets/anchors. The passing run checked 277 link references on its commit; run the workflow again after the final audit commit. |
+| Active Markdown links and anchors | PASS | 105 Markdown files discovered; the validator excludes preserved `docs/legacy/` snapshots from active link resolution and checks the remaining Markdown link targets/anchors. The passing run parsed 277 Markdown link references and verified local targets/anchors; run the workflow again after the final audit commit. |
 | JSON syntax | PASS | Both JSON files parsed successfully. |
 | JSON Schema | PASS | Draft 2020-12 meta-schema check passed; the existing V1 sample record validated against its V1 schema. |
 | JSONL syntax | PASS | 12 of 12 synthetic dataset records parsed successfully. |
@@ -73,7 +73,7 @@ The following primary documentation was reviewed on 2026-12-13. Provider and thi
 | Live integration evidence | Promptfoo/provider examples were not executed against a real provider; model ID remains a placeholder. | No provider compatibility claim is made. Run and record the smoke evaluation before making a tested-compatibility claim. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
 | CI | Credential-free static validation workflow is enabled; passing runs exist, including [run 48939049256](https://github.com/worksomaganesh/SPARK/actions/runs/48939049256). | PASS for static CI. Re-run on the final publication commit. |
-| Branch protection | `main` currently has no branch protection / required status checks configured. | Consider enabling appropriate protection and review requirements before accepting post-release changes. |
+| Branch protection | `main` is not currently protected; the connected GitHub toolset does not expose ruleset/branch-protection mutations. | Configure an active `main` ruleset with the `Static integrity checks` required status, block force-pushes, and restrict deletions; see the release checklist. |
 | Git tag and GitHub release | Not created. The connected GitHub toolset exposes no tag-creation or release-publication mutation. | Use a trusted Git checkout or authorized release workflow to create the annotated tag and matching GitHub Release, then independently verify both. |
 
 ## 6. Final assessment
