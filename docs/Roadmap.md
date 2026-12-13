@@ -21,8 +21,8 @@ SPARK remains a prompt engineering framework and specification. General model tr
 | 6 | Reliability, security, privacy, and governance | Implemented |
 | 7 | Worked examples, benchmark protocol, and integrations | Implemented |
 | 8 | README, changelog, quick start, migration, and navigation | Complete |
-| 9 | Final validation and release candidate | Audit complete; release preparation documented in [release checklist](RELEASE-CHECKLIST.md); owner approval and publication pending |
-| 10 | Git tag and GitHub release | Pending |
+| 9 | Final validation and release candidate | Static audit and automated CI validation passed; owner approval recorded |
+| 10 | Git tag and GitHub release | Publication pending: branch-protection decision, annotated tag, and GitHub Release verification |
 
 The checklist in [V2-IMPLEMENTATION-PLAN.md](../V2-IMPLEMENTATION-PLAN.md) is the operational source of truth for batch completion.
 
