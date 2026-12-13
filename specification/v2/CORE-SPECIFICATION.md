@@ -1,7 +1,7 @@
 # SPARK v2.0 — Core Specification
 
 **Specification version:** 2.0.0  
-**Status:** Draft — implementation complete; final validation and release approval pending  
+**Status:** Approved — normative SPARK v2.0 specification; repository owner approval recorded 2026-12-13  
 **Full name:** Specialized Prompt Architecture for Reliable Knowledge
 
 ## 1. Abstract
@@ -148,3 +148,7 @@ SPARK cannot eliminate model stochasticity, guarantee factual correctness, preve
 ## 15. Change management
 
 Normative changes SHOULD include rationale, compatibility impact, examples, and testable acceptance guidance. Major changes SHOULD provide a migration path. Contributions must distinguish normative specification changes from informative guidance and optional integrations.
+
+## 16. Approval record
+
+The repository owner explicitly approved this document as the normative SPARK v2.0 specification on **2026-12-13**. This records specification approval; it does not represent creation of the `v2.0.0` Git tag or publication of a GitHub Release. Those publication artifacts must identify and point to the final approved commit.
