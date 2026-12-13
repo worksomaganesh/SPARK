@@ -8,7 +8,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Framework](https://img.shields.io/badge/Framework-Prompt%20Engineering-blueviolet)
-![Status](https://img.shields.io/badge/v2.0-In%20Development-orange)
+![Status](https://img.shields.io/badge/v2.0-Approved%20%7C%20Release%20Pending-blue)
 ![Approach](https://img.shields.io/badge/Approach-Modular%20%7C%20Provider--Aware-blue)
 [![Repository validation](https://github.com/worksomaganesh/SPARK/actions/workflows/repository-validation.yml/badge.svg)](https://github.com/worksomaganesh/SPARK/actions/workflows/repository-validation.yml)
 
