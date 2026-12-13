@@ -1,6 +1,6 @@
 # Promptfoo Integration Guide
 
-**Official documentation links checked:** 2026-12-12. Promptfoo configuration and assertion APIs evolve; validate examples against the pinned CLI release before use.
+**Official documentation links checked:** 2026-12-13. Promptfoo configuration and assertion APIs evolve; validate examples against the pinned CLI release before use.
 
 Promptfoo is an optional third-party open-source evaluation and red-teaming tool. SPARK describes how it can support the evaluation lifecycle; it is not a SPARK component or mandatory dependency.
 
