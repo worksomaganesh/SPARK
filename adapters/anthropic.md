@@ -1,6 +1,6 @@
 # Anthropic Adapter Notes
 
-**Scope:** Anthropic Claude API integrations, primarily the Messages API. Verify exact model and API support before applying a technique.
+**Scope:** Anthropic Claude API integrations, primarily the Messages API. Verify exact model and API support before applying a technique. **Official documentation links reviewed:** 2026-12-13.
 
 ## Mapping considerations
 - Map canonical instructions to the API's system field and conversation messages according to the current Messages API contract.
@@ -21,6 +21,7 @@
 - [ ] Re-evaluate prompts after model migrations.
 
 ## Official references
-- API overview: https://docs.anthropic.com/en/api/overview
-- Prompt engineering: https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview
-- Tool use: https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview
+- API overview: https://platform.claude.com/docs/en/api/overview
+- Prompt engineering overview: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
+- Prompting best practices: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
+- Tool use: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
