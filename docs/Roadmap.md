@@ -30,14 +30,14 @@ The checklist in [V2-IMPLEMENTATION-PLAN.md](../V2-IMPLEMENTATION-PLAN.md) is th
 
 Before declaring v2.0.0 released, the project should complete:
 
-- repository-wide internal-link and path validation;
-- terminology and normative-language consistency review;
-- provider and tool reference freshness checks;
+- repository-wide internal-link and path validation through the automated CI workflow;
+- terminology and normative-language consistency review and owner approval of the Core Specification;
+- provider and tool reference freshness checks, with version-dependent compatibility boundaries documented;
 - examples, YAML, JSONL, and schema/configuration checks;
-- review of benchmark claims and evidence labels;
+- explicit statement that live provider evaluation and measured benchmarks were not run, with no empirical claims published;
 - changelog, migration, and version metadata consistency;
 - security/privacy and licensing review;
-- release candidate review, Git tag creation, and GitHub release verification.
+- branch-protection decision, immutable Git tag creation, and GitHub release verification.
 
 ## Post-V2 ideas
 
