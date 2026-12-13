@@ -30,8 +30,8 @@ These references document features on their respective API surfaces; they do not
 | Provider | Evidence examples | Official references |
 |---|---|---|
 | OpenAI | Structured Outputs, tools/function calling, prompt caching | https://developers.openai.com/api/docs/guides/structured-outputs · https://developers.openai.com/api/docs/guides/tools · https://developers.openai.com/api/docs/guides/prompt-caching |
-| Anthropic | Prompt structuring, XML-tag organization, examples, model-specific guidance | https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview |
-| Google Gemini | Function calling and structured output guides | https://ai.google.dev/gemini-api/docs/function-calling · https://ai.google.dev/gemini-api/docs/structured-output |
+| Anthropic | API surface, prompt engineering, model-specific guidance, tool use | https://platform.claude.com/docs/en/api/overview · https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview · https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview |
+| Google Gemini | Interactions API, function calling, structured output | https://ai.google.dev/gemini-api/docs/interactions-overview · https://ai.google.dev/gemini-api/docs/function-calling · https://ai.google.dev/gemini-api/docs/structured-output |
 
 ## Freshness policy
 - Verify claims before production deployment or adapter release.
