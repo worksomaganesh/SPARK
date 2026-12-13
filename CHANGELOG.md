@@ -23,7 +23,7 @@ The repository owner approved the V2 Core Specification as the normative v2.0 sp
 - Installation, FAQ, roadmap, and contribution guidance aligned with V2.
 - V1 README, installation guide, FAQ, roadmap, contribution guide, and Claude skill preserved under `docs/legacy/`.
 - Documentation navigation and V1-to-V2 migration guidance added.
-- Release-candidate audit, final publication checklist, and guarded release-notes template added; static checks pass, and stable-release approval/publication remain pending.
+- Release-candidate audit, final publication checklist, guarded release-notes template, and documented owner approval record added; automated static CI passes. Git tag and GitHub Release publication remain pending.
 
 ### Release status
 - V2.0 remains under staged implementation and validation.
