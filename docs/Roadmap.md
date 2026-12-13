@@ -13,7 +13,7 @@ SPARK remains a prompt engineering framework and specification. General model tr
 | Batch | Scope | Status |
 |---|---|---|
 | 0 | Repository baseline and preservation | Complete |
-| 1 | Core specification, architecture, terminology | Implemented; final consistency review pending |
+| 1 | Core specification, architecture, terminology | Approved as normative v2.0 specification on 2026-12-13 |
 | 2 | Eight pillars | Implemented |
 | 3 | Methodologies and task templates | Implemented |
 | 4 | Provider adaptation and capability registry | Implemented |
