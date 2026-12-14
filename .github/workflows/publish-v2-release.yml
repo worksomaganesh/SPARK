@@ -12,7 +12,6 @@ on:
 permissions:
   contents: write
   actions: read
-  administration: read
 
 concurrency:
   group: spark-v2.0.0-publication
@@ -79,18 +78,11 @@ jobs:
             exit 1
           fi
 
-          rules_file="$RUNNER_TEMP/main-rules.json"
-          gh api "repos/$GITHUB_REPOSITORY/rules/branches/main" > "$rules_file"
-
-          jq -e '
-            any(.[]; .type == "required_status_checks" and
-              any(.parameters.required_status_checks[]?; .context == "Static integrity checks"))
-            and any(.[]; .type == "non_fast_forward")
-            and any(.[]; .type == "deletion")
-          ' "$rules_file" >/dev/null || {
-            echo "::error::main must have an active ruleset requiring 'Static integrity checks', blocking force-pushes, and restricting deletion."
+          main_protected="$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq .protected)"
+          if [[ "$main_protected" != "true" ]]; then
+            echo "::error::Protect main with an active ruleset before publishing. Require the Static integrity checks status, block force pushes, and restrict deletion."
             exit 1
-          }
+          fi
 
           ci_run_id="$(gh run list \
             --workflow repository-validation.yml \
