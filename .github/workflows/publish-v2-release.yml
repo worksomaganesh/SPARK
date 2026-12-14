@@ -11,7 +11,6 @@ on:
 
 permissions:
   contents: write
-  actions: read
 
 concurrency:
   group: spark-v2.0.0-publication
@@ -84,18 +83,6 @@ jobs:
             exit 1
           fi
 
-          ci_run_id="$(gh run list \
-            --workflow repository-validation.yml \
-            --branch main \
-            --limit 100 \
-            --json databaseId,headSha,status,conclusion \
-            --jq "[.[] | select(.headSha == \"$GITHUB_SHA\" and .status == \"completed\" and .conclusion == \"success\")] | first | .databaseId // empty")"
-
-          if [[ -z "$ci_run_id" ]]; then
-            echo "::error::No successful Repository validation run exists for this exact main commit."
-            exit 1
-          fi
-
           remote_tag="$(git ls-remote --tags origin "refs/tags/$RELEASE_TAG" "refs/tags/$RELEASE_TAG^{}")"
           if [[ -z "$remote_tag" ]]; then
             echo "tag_exists=false" >> "$GITHUB_OUTPUT"
@@ -114,7 +101,6 @@ jobs:
             exit 1
           fi
 
-          echo "validator_run_id=$ci_run_id" >> "$GITHUB_OUTPUT"
           echo "source_sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
 
       - name: Create and push annotated v2.0.0 tag
@@ -140,7 +126,6 @@ jobs:
       - name: Publish GitHub Release
         shell: bash
         env:
-          VALIDATOR_RUN_ID: ${{ steps.preflight.outputs.validator_run_id }}
           TAG_OBJECT_SHA: ${{ steps.tag.outputs.tag_object_sha }}
         run: |
           set -euo pipefail
@@ -153,7 +138,7 @@ jobs:
             echo
             echo "- Source commit: $GITHUB_SHA"
             echo "- Annotated tag object: $TAG_OBJECT_SHA"
-            echo "- Static CI: https://github.com/$GITHUB_REPOSITORY/actions/runs/$VALIDATOR_RUN_ID"
+            echo "- Exact-commit static validation: publisher workflow run https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           } >> "$notes_file"
 
           gh release create "$RELEASE_TAG" \
