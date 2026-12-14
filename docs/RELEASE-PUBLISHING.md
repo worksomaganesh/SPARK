@@ -13,7 +13,7 @@ Open [Repository Rulesets](https://github.com/worksomaganesh/SPARK/settings/rule
 
 A pull-request requirement is optional. Enable it only if the project is ready to use temporary PR branches; keeping a single 'main' branch does not require that rule.
 
-The publishing workflow verifies that the active rules returned by GitHub include the required check, force-push block, and deletion restriction. It stops if these controls are missing.
+The publishing workflow verifies that GitHub reports the main branch as protected. The workflow token cannot inspect every ruleset setting, so verify manually that the active ruleset contains all three controls above before running the publisher. The workflow stops if GitHub reports main as unprotected.
 
 ## 2. Run the publisher workflow
 
@@ -23,7 +23,7 @@ The publishing workflow verifies that the active rules returned by GitHub includ
 4. Tick 'confirm_publish' to explicitly approve the publication.
 5. Run the workflow and inspect every step.
 
-The workflow re-runs the repository validator, confirms that the same 'main' commit has a successful Repository validation run, checks the Core Specification approval and release notes, verifies the branch ruleset, then creates/pushes the annotated 'v2.0.0' tag and publishes the GitHub Release. It verifies the tag resolves to the same commit and that the Release is published (not draft or prerelease).
+The workflow re-runs the repository validator, confirms that the same 'main' commit has a successful Repository validation run, checks the Core Specification approval and release notes, verifies that main is protected, then creates/pushes the annotated 'v2.0.0' tag and publishes the GitHub Release. It verifies the tag resolves to the same commit and that the Release is published (not draft or prerelease).
 
 It is safe to re-run after a partial failure only when an existing remote tag points to the exact same commit and no Release exists. A tag pointing elsewhere or an existing Release causes the workflow to stop rather than overwrite it.
 
