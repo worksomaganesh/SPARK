@@ -30,7 +30,7 @@ This section records the approved v2.0.0 release candidate. It becomes an offici
 - Installation, FAQ, roadmap, and contribution guidance aligned with V2.
 - V1 README, installation guide, FAQ, roadmap, contribution guide, and Claude skill preserved under `docs/legacy/`.
 - Documentation navigation and V1-to-V2 migration guidance added.
-- Release-candidate audit, final publication checklist, guarded release-notes template, and documented owner approval record added; automated static CI passes. Git tag and GitHub Release publication remain pending.
+- Release-candidate audit, release checklist, guarded release-notes template, manual publisher workflow, and documented owner approval record added; automated static CI passes. The publisher requires an active main-branch ruleset and exact-commit CI pass.
 
 ### Release status
 - The V2 Core Specification is approved as the normative v2.0 specification.
