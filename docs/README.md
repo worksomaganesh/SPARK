@@ -4,6 +4,7 @@
 - [Repository validation](../scripts/validate_repository.py) — repeatable local static checks; the same validator runs in GitHub Actions.
 - [Release-candidate audit](RELEASE-CANDIDATE-AUDIT.md) — static validation results and outstanding publication gates.
 - [Release checklist](RELEASE-CHECKLIST.md) — owner approval, verification, tagging, publication, and post-release checks.
+- [Release publishing](RELEASE-PUBLISHING.md) — guarded GitHub Actions workflow and branch-ruleset setup.
 - [Quick Start](Quickstart-v2.md)
 - [SPARK v2 Core Specification](../specification/v2/CORE-SPECIFICATION.md)
 - [Architecture](../specification/v2/ARCHITECTURE.md)
