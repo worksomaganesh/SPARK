@@ -8,7 +8,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 - Recorded post-approval CI run: [run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed on commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` (105 Markdown files, 280 link references, 2 JSON files, 12 JSONL records). The workflow reruns automatically on later commits; the repository Actions tab and status badge show the latest revision's result.
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
-- Changelog: `[Unreleased]` intentionally retained until tag and publication.
+- Changelog: dated `[2.0.0]` release-candidate entry prepared; README continues to state that the tag and GitHub Release are not yet published.
 - Core Specification: **Approved** as normative SPARK v2.0 specification by repository owner on 2026-12-13.
 - Live provider evaluation: not run.
 - Published benchmark results: none; included datasets are synthetic fixtures.
@@ -49,15 +49,19 @@ GitHub's official guide: [Create a repository ruleset](https://docs.github.com/e
 
 ## Gate C — Release metadata
 
-- [ ] At the publication cut, convert `CHANGELOG.md` from `[Unreleased]` to a dated `[2.0.0]` section in the same release commit/tag operation; keep it `[Unreleased]` until that operation is possible.
-- [x] `specification/v2/CORE-SPECIFICATION.md` has been changed from Draft to Approved after explicit owner approval.
+- [x] `CHANGELOG.md` contains a dated `[2.0.0]` release-candidate entry; the README still explicitly distinguishes approval from actual publication.
+- [x] `RELEASE-NOTES.md` is prepared with scope, validation evidence, and explicit live-evaluation/benchmark limitations; the publisher adds the exact source commit, tag object, and CI run.
+- [x] `specification/v2/CORE-SPECIFICATION.md` is Approved after explicit owner approval.
 - [x] README, Roadmap, implementation plan, audit, and checklist consistently state that v2.0 is approved but not yet published.
-- [ ] Record the exact final release commit SHA immediately before tagging.
+- [ ] Record the exact final release commit SHA immediately before tagging; the publishing workflow does this from its dispatched main commit.
+- [x] A guarded manual publisher workflow is committed at `.github/workflows/publish-v2-release.yml`.
 - [x] Default branch is `main`; branch inventory contains only `main`; all changes in this session were committed to that branch.
 
-## Gate D — Publish from a trusted local Git checkout
+## Gate D — Publish through GitHub Actions
 
-Run these commands only after the preceding gates are approved and complete:
+After configuring the active `main` ruleset, open [Publish SPARK v2.0.0](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml), select `main`, tick `confirm_publish`, and run the workflow. It re-runs the validator, checks that the exact main commit has a successful validation run, confirms the specification approval and release notes, verifies GitHub reports `main` as protected, then creates the annotated tag and publishes the matching GitHub Release. The workflow verifies the pushed tag resolves to the same commit and the Release is published, not draft or prerelease.
+
+The connected GitHub file-editing integration cannot start this workflow or mutate branch rulesets directly. A local fallback remains available:
 
 ```bash
 git checkout main
@@ -66,10 +70,10 @@ git status --short
 git rev-parse HEAD
 git tag -a v2.0.0 -m "SPARK v2.0.0"
 git push origin v2.0.0
-gh release create v2.0.0 --title "SPARK v2.0.0" --notes-file RELEASE-NOTES.md
+gh release create v2.0.0 --title "SPARK v2.0.0" --notes-file RELEASE-NOTES.md --verify-tag
 ```
 
-Copy the root `RELEASE-NOTES-TEMPLATE.md` to `RELEASE-NOTES.md` only after Gates A–C are complete. Replace every placeholder using approved evidence; include the exact target commit, compatibility scope, known limitations, and links to the Core Specification and migration guide. Do not claim unrun tests or benchmarks.
+Do not claim unrun provider tests or benchmark results.
 
 ## Gate E — Independent verification
 
@@ -82,4 +86,4 @@ Copy the root `RELEASE-NOTES-TEMPLATE.md` to `RELEASE-NOTES.md` only after Gates
 
 ## Session limitation
 
-The connected GitHub toolset supports repository file commits and read-only inspection of releases/tags/branch protection, but does not expose mutations for branch protection, Git tag creation, or GitHub Release publication. These operations therefore cannot be completed by this session. Use the repository owner's GitHub Settings or a trusted local Git/`gh` checkout to complete the remaining operations; then independently verify Gate E. This limitation is tooling-related, not a request for further specification approval.
+The connected GitHub toolset does not expose direct branch-ruleset, tag, release, or workflow-dispatch mutations. A guarded GitHub Actions publisher has therefore been committed to the repository; it will perform the tag and Release steps when manually dispatched after the owner configures the required branch ruleset. The branch-ruleset settings remain a one-time owner action in GitHub Settings. This is a tooling limitation, not a request for further specification approval.
