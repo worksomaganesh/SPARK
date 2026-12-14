@@ -5,7 +5,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Recorded post-approval CI run: [run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed on commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` (105 Markdown files, 280 link references, 2 JSON files, 12 JSONL records). The workflow reruns automatically on later commits; the repository Actions tab and status badge show the latest revision's result.
+- Repository validation workflow is active and has passing runs. Check the [Actions page](https://github.com/worksomaganesh/SPARK/actions/workflows/repository-validation.yml) for the current main commit; the publisher requires a successful run for the exact commit being released.
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
 - Changelog: dated `[2.0.0]` release-candidate entry prepared; README continues to state that the tag and GitHub Release are not yet published.
@@ -28,7 +28,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 - [x] Re-run repository-wide Markdown relative-link checks through the automated validator.
 - [x] Re-parse all JSON, JSONL, and YAML artifacts through the automated validator.
-- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; post-approval run [49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) passed.
+- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; successful runs have been verified. The publisher will require a passing run for the exact release commit.
 - [x] Live provider evaluation was not run. This is disclosed in the audit, and the release makes no claim of tested provider/model compatibility. A live smoke test is required before making such a claim, not to publish the documentation specification itself.
 - [x] Provider/model/API/tool versions, run dates, case counts, and outcomes are not represented as tested because no live evaluation was run.
 - [x] No measured benchmark claims are published; included datasets are synthetic fixtures.
@@ -86,4 +86,4 @@ Do not claim unrun provider tests or benchmark results.
 
 ## Session limitation
 
-The connected GitHub toolset does not expose direct branch-ruleset, tag, release, or workflow-dispatch mutations. A guarded GitHub Actions publisher has therefore been committed to the repository; it will perform the tag and Release steps when manually dispatched after the owner configures the required branch ruleset. The branch-ruleset settings remain a one-time owner action in GitHub Settings. This is a tooling limitation, not a request for further specification approval.
+The connected GitHub toolset does not expose direct branch-ruleset mutation or workflow dispatch. A guarded GitHub Actions publisher has been committed and can create the annotated tag and Release using its repository-scoped token when the owner configures the required branch ruleset and manually dispatches it. The branch-ruleset settings remain a one-time owner action in GitHub Settings. This is a tooling limitation, not a request for further specification approval.
