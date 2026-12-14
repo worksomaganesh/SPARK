@@ -22,7 +22,8 @@ This section records the approved v2.0.0 release candidate. It becomes an offici
 - Evaluation methodology, metrics, dataset split guidance, regression testing, Promptfoo guidance, and report template.
 - Security and governance guides covering threat modelling, prompt injection, tool security, privacy, incident response, and change control.
 - V2 practical examples, synthetic benchmark fixtures, benchmark protocol, optional integrations, and Claude prompt-engineering skill.
-- Repeatable repository validator, pinned developer dependency, and automated GitHub Actions static-validation workflow.
+- Repeatable repository validator, pinned developer dependency, automated static-validation workflow, and guarded manual v2.0.0 publication workflow.
+- Evidence-bounded v2.0.0 release notes and release publication instructions.
 
 ### Changed
 - Root README repositioned around the V2 prompt-system lifecycle.
