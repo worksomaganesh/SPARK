@@ -88,6 +88,11 @@ jobs:
             echo "tag_exists=false" >> "$GITHUB_OUTPUT"
           else
             git fetch origin "refs/tags/$RELEASE_TAG:refs/tags/$RELEASE_TAG"
+            tag_type="$(git cat-file -t "$RELEASE_TAG")"
+            if [[ "$tag_type" != "tag" ]]; then
+              echo "::error::The existing v2.0.0 ref is not an annotated tag."
+              exit 1
+            fi
             existing_commit="$(git rev-parse "$RELEASE_TAG^{commit}")"
             if [[ "$existing_commit" != "$GITHUB_SHA" ]]; then
               echo "::error::The remote v2.0.0 tag already points to a different commit."
