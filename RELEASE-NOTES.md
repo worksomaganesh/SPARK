@@ -25,7 +25,7 @@ SPARK standardizes prompt-engineering practices and artifacts. It is not an agen
 
 ## Validation evidence
 
-- Repository integrity: automated GitHub Actions static validation passed. The publication workflow records the exact source commit and successful validation run.
+- Repository integrity: automated GitHub Actions static validation passed. The publication workflow re-runs the validator against the exact source commit before creating the tag or publishing the Release and records the source commit and workflow run.
 - Live provider/model evaluation: **Not run**. The release does not claim tested compatibility for a particular provider/model/API combination.
 - Benchmarks: included datasets are synthetic fixtures. **No measured benchmark results or provider rankings are published.**
 
