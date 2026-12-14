@@ -5,7 +5,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Repository validation workflow is active and has passing runs. The publisher also runs the validator inside the publication job against the exact dispatched `main` commit before any tag or Release operation.
+- Repository validation workflow is active and has passing runs. The publisher runs the validator inside the publication job and requires the latest GitHub Actions check run named `Static integrity checks` to be completed successfully on the exact dispatched `main` SHA before any tag or Release operation.
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
 - Changelog: dated `[2.0.0]` release-candidate entry prepared; README continues to state that the tag and GitHub Release are not yet published.
@@ -28,7 +28,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 
 - [x] Re-run repository-wide Markdown relative-link checks through the automated validator.
 - [x] Re-parse all JSON, JSONL, and YAML artifacts through the automated validator.
-- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; successful runs have been verified. The publisher will require a passing run for the exact release commit.
+- [x] Credential-free static CI workflow is enabled with actions pinned to immutable commit SHAs; successful runs have been verified. The publisher re-runs the validator and requires a completed-success `Static integrity checks` GitHub check run for the exact release commit.
 - [x] Live provider evaluation was not run. This is disclosed in the audit, and the release makes no claim of tested provider/model compatibility. A live smoke test is required before making such a claim, not to publish the documentation specification itself.
 - [x] Provider/model/API/tool versions, run dates, case counts, and outcomes are not represented as tested because no live evaluation was run.
 - [x] No measured benchmark claims are published; included datasets are synthetic fixtures.
@@ -59,7 +59,7 @@ GitHub's official guide: [Create a repository ruleset](https://docs.github.com/e
 
 ## Gate D — Publish through GitHub Actions
 
-After configuring the active `main` ruleset, open [Publish SPARK v2.0.0](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml), select `main`, tick `confirm_publish`, and run the workflow. It runs the repository validator on the exact dispatched `main` commit, confirms the specification approval and release notes, verifies GitHub reports `main` as protected, then creates the annotated tag and publishes the matching GitHub Release. The workflow verifies the pushed tag resolves to the same commit and the Release is published, not draft or prerelease.
+After configuring the active `main` ruleset, open [Publish SPARK v2.0.0](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml), select `main`, tick `confirm_publish`, and run the workflow. It runs the repository validator on the exact dispatched `main` commit and requires the latest `Static integrity checks` GitHub check run for that same SHA to be completed successfully. It also confirms the specification approval and release notes and verifies GitHub reports `main` as protected before creating the annotated tag and publishing the matching GitHub Release. The workflow verifies the pushed tag resolves to the same commit and the Release is published, not draft or prerelease.
 
 The connected GitHub file-editing integration cannot start this workflow or mutate branch rulesets directly. A local fallback remains available:
 
