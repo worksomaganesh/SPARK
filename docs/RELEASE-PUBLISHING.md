@@ -27,7 +27,7 @@ The workflow requests only `contents: write`. In repository Settings → Actions
 4. Tick 'confirm_publish' to explicitly approve the publication.
 5. Run the workflow and inspect every step.
 
-The workflow re-runs the repository validator, confirms that the same 'main' commit has a successful Repository validation run, checks the Core Specification approval and release notes, verifies that main is protected, then creates/pushes the annotated 'v2.0.0' tag and publishes the GitHub Release. It verifies the tag resolves to the same commit and that the Release is published (not draft or prerelease).
+The workflow checks out the exact dispatched `main` commit and runs the repository validator inside the publication job. Only if validation, Core Specification approval, release notes, and protected-main checks all pass does it create/push the annotated `v2.0.0` tag and publish the GitHub Release. It verifies the tag resolves to the same commit and that the Release is published (not draft or prerelease).
 
 It is safe to re-run after a partial failure only when an existing remote tag points to the exact same commit and no Release exists. A tag pointing elsewhere or an existing Release causes the workflow to stop rather than overwrite it.
 
