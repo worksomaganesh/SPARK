@@ -59,7 +59,7 @@ GitHub's official guide: [Create a repository ruleset](https://docs.github.com/e
 
 ## Gate D — Publish through GitHub Actions
 
-After configuring the active `main` ruleset, open [Publish SPARK v2.0.0](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml), select `main`, tick `confirm_publish`, and run the workflow. It re-runs the validator, checks that the exact main commit has a successful validation run, confirms the specification approval and release notes, verifies GitHub reports `main` as protected, then creates the annotated tag and publishes the matching GitHub Release. The workflow verifies the pushed tag resolves to the same commit and the Release is published, not draft or prerelease.
+After configuring the active `main` ruleset, open [Publish SPARK v2.0.0](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml), select `main`, tick `confirm_publish`, and run the workflow. It runs the repository validator on the exact dispatched `main` commit, confirms the specification approval and release notes, verifies GitHub reports `main` as protected, then creates the annotated tag and publishes the matching GitHub Release. The workflow verifies the pushed tag resolves to the same commit and the Release is published, not draft or prerelease.
 
 The connected GitHub file-editing integration cannot start this workflow or mutate branch rulesets directly. A local fallback remains available:
 
