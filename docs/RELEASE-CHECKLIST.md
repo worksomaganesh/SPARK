@@ -5,7 +5,7 @@ This checklist is the final publication procedure for the SPARK v2.0 specificati
 ## Current release state
 
 - Working branch: `main`
-- Repository validation workflow is active and has passing runs. Check the [Actions page](https://github.com/worksomaganesh/SPARK/actions/workflows/repository-validation.yml) for the current main commit; the publisher requires a successful run for the exact commit being released.
+- Repository validation workflow is active and has passing runs. The publisher also runs the validator inside the publication job against the exact dispatched `main` commit before any tag or Release operation.
 - Branch protection: not enabled; configuration remains pending.
 - Branch inventory: only `main` is present; `main` is the default branch.
 - Changelog: dated `[2.0.0]` release-candidate entry prepared; README continues to state that the tag and GitHub Release are not yet published.
