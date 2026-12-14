@@ -17,7 +17,7 @@ The publishing workflow verifies that GitHub reports the main branch as protecte
 
 ## 2. Allow the publisher token to create the tag and Release
 
-The workflow requests only `contents: write` and `actions: read`. In repository Settings → Actions → General, confirm the workflow permission policy permits the required contents write operation. Do not create or store a personal access token for this workflow; it uses the repository-scoped `GITHUB_TOKEN`.
+The workflow requests only `contents: write`. In repository Settings → Actions → General, confirm the workflow permission policy permits the required contents write operation. Do not create or store a personal access token for this workflow; it uses the repository-scoped `GITHUB_TOKEN`.
 
 ## 3. Run the publisher workflow
 
