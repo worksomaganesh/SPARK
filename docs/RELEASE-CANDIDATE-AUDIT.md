@@ -1,11 +1,11 @@
 # SPARK v2.0 — Release Candidate Audit
 
-**Audit date:** 2026-12-13  
+**Audit date:** 2026-12-14  
 **Audited branch:** `main`  
 **Initial full-tree audit snapshot:** `e52e184e63e2951697ceb25f24e898b4b4bc066f`  
-**Post-approval static CI validation snapshot:** `4156b25ad9b429a24f8c9523f04e5dc25e75556f`  
+**Latest pre-audit-update snapshot:** `e7c2312b06a0977883d032655d24b898753f472b`  
 **Owner approval:** Normative Core Specification approved on 2026-12-13.  
-**Audit outcome:** Static documentation and structured-artifact checks passed; owner approval is recorded. **The annotated `v2.0.0` tag and GitHub Release remain unpublished.**
+**Audit outcome:** Static documentation and structured-artifact checks pass; owner approval and release notes are recorded. **The annotated `v2.0.0` tag and GitHub Release remain unpublished pending the owner-configured branch ruleset and manual publisher dispatch.**
 
 ## 1. Repository inventory
 
@@ -13,12 +13,12 @@ The audited `main` tree contained:
 
 | Artifact type | Count |
 |---|---:|
-| All Git tree entries (files and directories) | 158 |
-| Files | 118 |
-| Markdown files | 105 |
+| All Git tree entries (files and directories) | 161 |
+| Files | 121 |
+| Markdown files | 107 |
 | JSON files | 2 |
 | JSONL datasets | 2 |
-| YAML/YML files | 4 |
+| YAML/YML files | 5 |
 | Python validation scripts | 1 |
 
 The five original V1 documentation snapshots and the original V1 Claude skill are preserved under `docs/legacy/`; `skills/Claude-Skill.md` now contains the V2 prompt-engineering workflow.
@@ -27,12 +27,12 @@ The five original V1 documentation snapshots and the original V1 Claude skill ar
 
 | Check | Result | Notes |
 |---|---|---|
-| Active Markdown links and anchors | PASS | 105 Markdown files discovered; the validator excludes preserved `docs/legacy/` snapshots from active link resolution and checks the remaining Markdown link targets/anchors. The post-approval passing run parsed 280 Markdown link references and verified local targets/anchors. See [workflow run 49081700250](https://github.com/worksomaganesh/SPARK/actions/runs/49081700250) on commit `4156b25`. |
+| Active Markdown links and anchors | PASS | 107 Markdown files discovered; the validator excludes preserved `docs/legacy/` snapshots from active link resolution and checks the remaining Markdown link targets/anchors. Passing run [49332466066](https://github.com/worksomaganesh/SPARK/actions/runs/49332466066) parsed 289 link references and verified local targets/anchors on commit `1313ede`. A final exact-commit run is required before tag creation. |
 | JSON syntax | PASS | Both JSON files parsed successfully. |
 | JSON Schema | PASS | Draft 2020-12 meta-schema check passed; the existing V1 sample record validated against its V1 schema. |
 | JSONL syntax | PASS | 12 of 12 synthetic dataset records parsed successfully. |
-| YAML syntax | PASS | Promptfoo config, four-case test file, illustrative Actions example, and active repository-validation workflow parsed successfully. |
-| Documentation version consistency | PASS with publication gate | Core Specification is Approved; README and Changelog clearly state approved but not yet published; Changelog remains `[Unreleased]` until the tag/release operation. |
+| YAML syntax | PASS | Promptfoo config, four-case test file, illustrative Actions example, active repository-validation workflow, and manual release-publisher workflow parsed successfully. |
+| Documentation version consistency | PASS with publication gate | Core Specification is Approved; README states approved but not published; Changelog contains a dated `[2.0.0]` release-candidate entry and explicitly conditions stable-release status on tag/Release verification. |
 | External reference review | PASS for cited sources | Current official documentation links were checked on the audit date; volatile claims are explicitly date-scoped. |
 | V1 preservation | PASS | Original V1 README, Installation, FAQ, Roadmap, CONTRIBUTING, and Claude Skill snapshots are present. |
 
@@ -40,13 +40,13 @@ The JSON Schema check applies to the existing V1 JSON prompt record under `frame
 
 ## 3. Integration and benchmark execution status
 
-The repository includes a Promptfoo configuration, sample prompt, four synthetic test cases, an optional DSPy/GEPA integration example, and an enabled credential-free GitHub Actions static-validation workflow at `.github/workflows/repository-validation.yml`.
+The repository includes a Promptfoo configuration, sample prompt, four synthetic test cases, an optional DSPy/GEPA integration example, an enabled credential-free static-validation workflow, a guarded manual release publisher at `.github/workflows/publish-v2-release.yml`, and prepared release notes in `RELEASE-NOTES.md`.
 
-The first successful workflow run (`48938966398`) validated the initial validator implementation. The latest post-approval workflow run (`49081700250`) validated commit `4156b25ad9b429a24f8c9523f04e5dc25e75556f` on 2026-12-13:
-- 105 Markdown files discovered; 276 active local Markdown links/anchors checked (preserved `docs/legacy/` snapshots are excluded from link checks because their original root-relative links are intentionally retained);
+The passing static-validation workflow run `49332466066` validated commit `1313ede3520959652b5c1f316615005be5d3a62e` on 2026-12-14:
+- 107 Markdown files discovered; 289 active Markdown links/anchors parsed and local targets/anchors checked (preserved `docs/legacy/` snapshots are excluded from active link resolution because their original root-relative paths are retained);
 - 2 JSON files parsed;
 - 12 JSONL records parsed;
-- 4 YAML/YML files parsed;
+- 5 YAML/YML files parsed;
 - all configured static checks passed.
 
 No live model/provider evaluation was executed: the Promptfoo provider identifier remains a placeholder and no provider credentials were added. CI validates repository artifacts only; it is not provider compatibility testing or a model-quality benchmark.
@@ -73,16 +73,17 @@ The following primary documentation was reviewed on 2026-12-13. Provider and thi
 | Live integration evidence | Promptfoo/provider examples were not executed against a real provider; model ID remains a placeholder. | No provider compatibility claim is made. Run and record the smoke evaluation before making a tested-compatibility claim. |
 | Benchmark evidence | Only synthetic fixtures exist; results directory states no measured results are published. | Keep the release explicitly evidence-limited, or run and publish a reproducible benchmark report before making empirical performance claims. |
 | CI | Credential-free static validation workflow is enabled; passing runs exist, including [run 48939049256](https://github.com/worksomaganesh/SPARK/actions/runs/48939049256). | PASS for static CI. Re-run on the final publication commit. |
-| Branch protection | `main` is not currently protected; the connected GitHub toolset does not expose ruleset/branch-protection mutations. | Configure an active `main` ruleset with the `Static integrity checks` required status, block force-pushes, and restrict deletions; see the release checklist. |
-| Git tag and GitHub release | Not created. The connected GitHub toolset exposes no tag-creation or release-publication mutation. | Use a trusted Git checkout or authorized release workflow to create the annotated tag and matching GitHub Release, then independently verify both. |
+| Branch protection | `main` is not currently protected; the connector exposes read-only inspection but not ruleset mutations. The publisher checks GitHub reports `main` as protected. | Owner must create an active `main` ruleset requiring `Static integrity checks`, blocking force-pushes, and restricting deletion; see [publishing guide](RELEASE-PUBLISHING.md). |
+| Git tag and GitHub release | Not created. A guarded manual publisher workflow is ready but has not been dispatched. | Configure the branch ruleset, run the publisher from `main` with explicit confirmation, then independently verify the annotated tag and matching published Release. |
 
 ## 6. Final assessment
 
 **Documentation integrity:** PASS for the recorded automated checks.  
 **Normative Core Specification approval:** PASS (2026-12-13).  
-**Static CI:** PASS — post-approval run `49081700250` succeeded on commit `4156b25`.  
+**Static CI:** PASS — run `49332466066` succeeded on commit `1313ede`; a final exact-commit pass is enforced by the publisher.  
+**Manual publisher workflow:** PREPARED; not yet dispatched.  
 **Live provider integration execution:** NOT RUN; no compatibility claim is made.  
 **Measured benchmark evidence:** NOT RUN; no measured benchmark claims are published.  
-**Publication status:** **PENDING** branch-protection decision, immutable tag creation, GitHub Release publication, and independent verification.
+**Publication status:** **PENDING** owner-configured `main` ruleset, manual publisher dispatch, immutable tag creation, GitHub Release publication, and independent verification.
 
 Do not describe this audit as certification, production security assurance, provider compatibility testing, or proof of model quality. It establishes the repository's static documentation and artifact state at the audited commit only.
