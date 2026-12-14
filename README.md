@@ -16,7 +16,7 @@
 
 </div>
 
-> **Release status:** The SPARK v2.0 Core Specification has been approved by the repository owner as the normative v2.0 specification on 2026-12-13. The `main` branch contains the approved specification and a passing credential-free static CI workflow, but `v2.0.0` is **not yet published**: the annotated tag and matching GitHub Release have not been created. See the [release-candidate audit](docs/RELEASE-CANDIDATE-AUDIT.md) and [release checklist](docs/RELEASE-CHECKLIST.md) for the exact status and publication procedure.
+> **Release status:** The SPARK v2.0 Core Specification has been approved by the repository owner as the normative v2.0 specification on 2026-12-13. The `main` branch contains the approved specification and a passing credential-free static CI workflow, but `v2.0.0` is **not yet published**: the annotated tag and matching GitHub Release have not been created. See the [release-candidate audit](docs/RELEASE-CANDIDATE-AUDIT.md), [release checklist](docs/RELEASE-CHECKLIST.md), and [guarded publishing instructions](docs/RELEASE-PUBLISHING.md) for the exact status and final publication steps.
 
 ---
 
