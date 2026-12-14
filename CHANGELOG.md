@@ -2,9 +2,15 @@
 
 All notable changes to SPARK are documented here. The format is inspired by Keep a Changelog and the project follows Semantic Versioning for released specification versions.
 
-## [Unreleased] — SPARK v2.0 approved; publication pending
+## [Unreleased]
 
-The repository owner approved the V2 Core Specification as the normative v2.0 specification on 2026-12-13. This section remains `[Unreleased]` until the matching immutable `v2.0.0` tag and GitHub Release are actually published. The approval does not itself create a release.
+No changes have been recorded after the approved SPARK v2.0.0 release candidate.
+
+---
+
+## [2.0.0] — 2026-12-14
+
+This section records the approved v2.0.0 release candidate. It becomes an official released version only when the matching annotated Git tag and published GitHub Release are verified. The repository owner approved the normative Core Specification on 2026-12-13.
 
 ### Added
 - V2 Core Specification, architecture, terminology, and staged implementation plan.
