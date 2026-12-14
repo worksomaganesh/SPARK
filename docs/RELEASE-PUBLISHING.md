@@ -13,9 +13,13 @@ Open [Repository Rulesets](https://github.com/worksomaganesh/SPARK/settings/rule
 
 A pull-request requirement is optional. Enable it only if the project is ready to use temporary PR branches; keeping a single 'main' branch does not require that rule.
 
-The publishing workflow verifies that GitHub reports the main branch as protected. The workflow token cannot inspect every ruleset setting, so verify manually that the active ruleset contains all three controls above before running the publisher. The workflow stops if GitHub reports main as unprotected.
+The publishing workflow verifies that GitHub reports the main branch as protected. Its workflow token does not have the administration permission needed to inspect every ruleset rule, so verify manually that the active ruleset contains all three controls above before running the publisher. The workflow stops if GitHub reports main as unprotected.
 
-## 2. Run the publisher workflow
+## 2. Allow the publisher token to create the tag and Release
+
+The workflow requests only `contents: write` and `actions: read`. In repository Settings → Actions → General, confirm the workflow permission policy permits the required contents write operation. Do not create or store a personal access token for this workflow; it uses the repository-scoped `GITHUB_TOKEN`.
+
+## 3. Run the publisher workflow
 
 1. Open [GitHub Actions](https://github.com/worksomaganesh/SPARK/actions/workflows/publish-v2-release.yml).
 2. Select **Run workflow**.
