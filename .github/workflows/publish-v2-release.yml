@@ -74,7 +74,7 @@ jobs:
           grep -Fq '## [2.0.0] — 2026-12-14' CHANGELOG.md
           test -s RELEASE-NOTES.md
 
-          if grep -En 'TODO|FIXME|[Replace|[Record|[YYYY|[Full commit SHA]' RELEASE-NOTES.md; then
+          if grep -F -e 'TODO' -e 'FIXME' -e '[Replace' -e '[Record' -e '[YYYY' -e '[Full commit SHA]' RELEASE-NOTES.md; then
             echo "::error::Release notes still contain placeholders."
             exit 1
           fi
@@ -92,7 +92,12 @@ jobs:
             exit 1
           }
 
-          ci_run_id="$(gh run list             --workflow repository-validation.yml             --branch main             --limit 100             --json databaseId,headSha,status,conclusion             --jq "[.[] | select(.headSha == "$GITHUB_SHA" and .status == "completed" and .conclusion == "success")] | first | .databaseId // empty")"
+          ci_run_id="$(gh run list \
+            --workflow repository-validation.yml \
+            --branch main \
+            --limit 100 \
+            --json databaseId,headSha,status,conclusion \
+            --jq "[.[] | select(.headSha == \"$GITHUB_SHA\" and .status == \"completed\" and .conclusion == \"success\")] | first | .databaseId // empty")"
 
           if [[ -z "$ci_run_id" ]]; then
             echo "::error::No successful Repository validation run exists for this exact main commit."
@@ -154,15 +159,18 @@ jobs:
             echo
             echo "## Source and validation provenance"
             echo
-            printf -- "- Source commit: %s
-" "$GITHUB_SHA"
-            printf -- "- Annotated tag object: %s
-" "$TAG_OBJECT_SHA"
-            printf -- "- Static CI: [Repository validation run #%s](https://github.com/%s/actions/runs/%s)
-" "$VALIDATOR_RUN_ID" "$GITHUB_REPOSITORY" "$VALIDATOR_RUN_ID"
+            echo "- Source commit: $GITHUB_SHA"
+            echo "- Annotated tag object: $TAG_OBJECT_SHA"
+            echo "- Static CI: https://github.com/$GITHUB_REPOSITORY/actions/runs/$VALIDATOR_RUN_ID"
           } >> "$notes_file"
 
-          gh release create "$RELEASE_TAG"             --repo "$GITHUB_REPOSITORY"             --title "SPARK v2.0.0"             --notes-file "$notes_file"             --verify-tag             --target "$GITHUB_SHA"             --latest
+          gh release create "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "SPARK v2.0.0" \
+            --notes-file "$notes_file" \
+            --verify-tag \
+            --target "$GITHUB_SHA" \
+            --latest
 
       - name: Verify published tag and release
         shell: bash
